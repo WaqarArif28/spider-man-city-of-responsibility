@@ -24,7 +24,7 @@ body.mousePlay,body.mousePlay *{cursor:none!important}
 </style>
 <button id="out" hidden style="position:fixed;bottom:7%;right:3%;z-index:25;background:#991931;color:white;box-shadow:0 3px 17px #14111a88;font-size:13px">EXIT BUILDING &nbsp; ↓ D-PAD / L</button><main><script>document.body.classList.add("opening")</script><div id=messageStack><div id=rush hidden style="position:absolute;top:12%;left:50%;transform:translateX(-50%);text-align:center;width:max-content;max-width:90vw;padding:10px 17px;background:#061020df;border-bottom:2px solid #f54852;color:white"></div><div id=notice></div></div><div id=context style="position:absolute;left:50%;bottom:13%;transform:translateX(-50%);background:#101928e8;color:#78ffdf;padding:9px"></div><div hidden id=lab style="position:absolute;left:35%;width:30%;bottom:22%;height:12px;background:linear-gradient(90deg,#171e32 35%,#27d5ac 35% 65%,#171e32 65%)"><div id=needle style="position:absolute;width:8px;height:20px;background:white;top:-4px"></div></div><div id="caption" hidden style="position:absolute;bottom:17%;left:50%;transform:translateX(-50%);max-width:62%;padding:9px 15px;background:#040816d9;text-align:center;line-height:1.6;border-radius:4px"><strong id="speaker"></strong> &nbsp; <span id="line"></span></div><div id="enemy" hidden style="position:absolute;left:35%;width:30%;top:6%;letter-spacing:3px;text-align:center"></div><div id="sense" hidden style="position:absolute;top:28%;width:100%;text-align:center;letter-spacing:4px;color:#fff;text-shadow:0 0 8px #ff3721,0 0 18px red">⚡ Q · DODGE</div><header><b><i>ϟ</i> SPIDER-MAN</b><small id=area></small><small id=pad></small><span id=clock></span><span id=count></span><button id=pause>Ⅱ</button></header>
 <canvas id=map width=240 height=240></canvas><div id=aim style="position:absolute;left:50%;top:43.25%;transform:translate(-50%,-50%);width:11px;height:11px;border-radius:50%;border:1.5px solid white;box-shadow:0 0 4px #111"></div><div id=throwUI hidden style="position:absolute;top:65%;left:50%;transform:translateX(-50%);background:#081225ce;padding:10px 16px;text-align:center;font-size:11px;letter-spacing:1px"><span id=throwLabel></span><div style="height:5px;width:190px;background:#ffffff30;margin:7px auto 0"><div id=force style="height:100%;background:#62ffe2;width:0%"></div></div></div><div id=info></div>
-<footer>WASD Move · Space Jump · LMB / RMB Swing · Both Double web · 8 Cursor · T Tether · J Strike / throw · K Web · Q Dodge · I Hide HUD · U Mute · P Controls</footer>
+<footer>4 Park · 5 Harbor · WASD Move · Space Jump · LMB / RMB Swing · Both Double web · 8 Cursor · T Tether · J Strike / throw · K Web · Q Dodge · I Hide HUD · U Mute · P Controls</footer>
 <div id=touch><div><button data-k=KeyA>◀</button><button data-k=KeyW>▲</button><button data-k=KeyD>▶</button><span></span><button data-k=KeyS>▼</button></div><div><button data-k=KeyE>Zip</button><button data-k=Space>Jump</button><button data-k=ShiftLeft>Swing</button><button data-k=KeyK>Web</button><button data-k=KeyC>Cling</button><button data-k=ControlLeft>Dive</button></div></div>
 <section id=panel><small>MANHATTAN &nbsp; / &nbsp; 06:00</small><h1 id=head>FIRST<br>LIGHT</h1><p>A witness vanishes on the way to a hearing. Across town, a police radio breaks the morning silence.</p><button id=storyStart>PLAY PROLOGUE &nbsp; / &nbsp; A</button><span id=optHint>U / RB &nbsp; AUDIO &amp; STORY OPTIONS</span><div style="display:flex;align-items:center;gap:10px;margin:12px 0"><label for="volume">Sound</label><input id="volume" type="range" min="0" max="100" style="accent-color:#ef4255;width:36%;pointer-events:auto"><span id="level"></span><button id="mute" style="padding:7px">Mute</button></div><details style="margin-bottom:10px;pointer-events:auto"><summary style="cursor:pointer">Audio mix</summary><label style="display:block;margin:8px 0"><input type="checkbox" id="talk"> Spoken dialogue</label><label style="display:flex;align-items:center;justify-content:space-between;margin:6px 0">Wind<input style="width:50%;accent-color:#ec4855" type="range" min="0" max="100" id="mixWind"><output id="volWind"></output></label><label style="display:flex;align-items:center;justify-content:space-between;margin:6px 0">Ambience<input style="width:50%;accent-color:#ec4855" type="range" min="0" max="100" id="mixAmbience"><output id="volAmbience"></output></label><label style="display:flex;align-items:center;justify-content:space-between;margin:6px 0">Action<input style="width:50%;accent-color:#ec4855" type="range" min="0" max="100" id="mixAction"><output id="volAction"></output></label></details><button id=startRush style="width:100%;margin:0 0 8px;background:#9d2137">THE GETAWAY &nbsp; / &nbsp; X</button><div id=routes><button id=apt>← Apartment</button><button id=uni>College →</button></div><button id=go>ENTER CITY &nbsp; / &nbsp; Y</button></section></main>
 <script type=module>
@@ -270,7 +270,7 @@ block(ax,h+.22,z-7,1.16,.4,13,0x85898a)
 for(let j=0;j<5;j++)block(ax,h+.24,z-1-j*2.6,1.22,.45,.1,0x46494c)
 }}
 for(let k=14;k<h-2;k+=18)block(x,k,z,w+.32,.45,d+.32,stone)
-if(spire){for(let a of [34,24,14,7,1]){top=solid(x,z,a,a,h,h+19,a===1?stone:f[0]);h+=19}block(x,h,z,1.3,2,1.3,gold)}
+if(spire){for(let a of [34,24,14,7,1]){top=solid(x,z,a,a,h,h+19,a===1?stone:f[0]);h+=19}solid(x,z,1.3,1.3,h,h+1,gold)}
 else if(!(i===0&&j===1)){for(let s of [-1,1]){solid(x+13*s,z+12,7,6,h,h+3,0x625e62);block(x+13*s,h+3.2,z+12,5,.5,4,0x383641)}}
 let id=Math.abs(i*7+j*11+54)%8,tint=neons[id]
 for(let side of [-1,1]){
@@ -317,8 +317,83 @@ for(let k=3;k<=9;k++)block(x+k,y+.63,z+s*(d/2+2.2),.09,1.2,.09,0x272732)
 }}
 owner=null;
 }
+const seaClock={value:0}
+let ocean=mesh(new T.PlaneGeometry(2400,2400,150,150),new T.ShaderMaterial({
+ uniforms:{clock:seaClock,light:{value:1}},
+ vertexShader:`uniform float clock; varying vec3 p;void main(){
+ p=position;p.z+=.18*sin(position.x*.18+clock)+.12*cos(position.y*.28+clock*.7);
+ gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
+ fragmentShader:`varying vec3 p;uniform float clock,light;
+ void main(){float s=sin(p.y*3.+clock*1.5+sin(p.x*.31+clock))+sin(p.x*.64-p.y*2.+clock);
+ float gleam=pow(max(0.,s*.5),9.);
+ float haze=smoothstep(140.,650.,distance(cameraPosition.xz,vec2(p.x,-p.y)));gl_FragColor=vec4(mix(vec3(.024,.119,.17)+.024*s+vec3(.31,.44,.47)*gleam,vec3(.47,.55,.63),haze)*light,1.);
+ #include <colorspace_fragment>
+ }`}),0,-1.35,0)
+ocean.rotation.x=-Math.PI/2
+// Park and harbor connect to the north and south ends of the central avenue.
+block(0,-1.91,-489,188,4,144,0x50683a)
+block(0,.112,-489,6,.04,144,0xb4a58a)
+for(let z of [-450,-515])block(0,.119,z,183,.04,4,0xb4a58a)
+for(let i=0;i<138;i++){
+ let x=(i%2?1:-1)*(7+((i*19.23)%83)),z=-423-((i*31.7)%132)
+ if(Math.abs(z+450)<5||Math.abs(z+515)<5||Math.hypot(x-41,(z+481)*1.5)<32)continue
+ streetTree(x,z)
+}
+block(41,.13,-481,29,.035,20,0x295561,drum)
+for(let side of [-1,1])for(let j=0;j<9;j++){
+ let x=side*4,z=-427-j*15
+ block(x,.54,z,.46,.12,2.52,0x654333);block(x+side*.23,.85,z,.08,.61,2.52,0x654333)
+ fixture(x,z,.52,2.52,0,1.16)
+ for(let d of [-.94,.94])block(x,.29,z+d,.3,.49,.1,0x32394a)
+ block(x,1.95,z+3,.088,3.8,.088,0x24292f);block(x,3.9,z+3,.29,.43,.29,white)
+}
+block(0,-.37,453,10,1,74,0x88644a)
+for(let i=0;i<36;i++){
+ block(0,.139,418+i*2,10,.02,.05,0x4d3b31)
+ for(let s of [-1,1])block(s*4.85,-.83,418+i*2,.25,2.9,.25,0x56453a)
+}
+block(0,-1.91,520,92,4,78,0x638246)
+block(0,.11,505,9,.06,47,0xc5b796)
+for(let s of [-1,1])for(let j=0;j<8;j++)streetTree(31*s,492+j*8)
+for(let [size,y,h] of [[33,.15,3],[24,3,6],[18,6,21],[21,21,23],[16,23,26]])solid(0,525,size,size,y,h,0xa09480)
+let verdigris=new T.MeshStandardMaterial({color:0x509783,roughness:.76})
+function copper(a,b,r,R=r,m=verdigris){
+ let v=b.clone().sub(a),o=mesh(new T.CylinderGeometry(R,r,v.length(),18),m,0,0,0)
+ o.position.lerpVectors(a,b,.5);o.quaternion.setFromUnitVectors(new V(0,1,0),v.normalize());return o
+}
+function liberty(x,y,z){return new V(x,26+y,525+z)}
+copper(liberty(0,0,0),liberty(.45,16,0),6.7,3.54)
+copper(liberty(.45,16,0),liberty(0,24,0),3.54,4.85)
+for(let i=0;i<23;i++){let a=i*6.283/23;copper(liberty(6.4*Math.sin(a),0,6.4*Math.cos(a)),liberty(.45+3.36*Math.sin(a+.24),16,3.36*Math.cos(a+.24)),.46,.22)}
+copper(liberty(0,23,0),liberty(0,27,0),2.18,1.69)
+mesh(orb,verdigris,0,54,525,2.59,3.18,2.62)
+mesh(orb,verdigris,0,54,522.44,.38,.72,.4)
+for(let s of [-1,1])mesh(orb,mat(0x234b43),s*.94,54.44,522.59,.42,.12,.19)
+copper(liberty(0,29,0),liberty(0,30,0),3.29,3.08)
+for(let i=-3;i<=3;i++){let a=i*.5;copper(liberty(2.7*Math.sin(a),29+1.18*Math.cos(a),0),liberty(7.2*Math.sin(a),29+7.27*Math.cos(a),0),.54,.025)}
+copper(liberty(4,22,0),liberty(6.5,29,0),2.72,1.43)
+copper(liberty(6.5,29,0),liberty(7,38,-1),1.45,.96)
+copper(liberty(7,36,-1),liberty(7,41,-1),.79,1.14)
+copper(liberty(7,40,-1),liberty(7,42,-1),1.3,2.57)
+copper(liberty(7,42,-1),liberty(7.6,46,-1),1.65,.08,gold)
+copper(liberty(-4,22,0),liberty(-6,16,-1),2.43,1.7)
+copper(liberty(-6,16,-1),liberty(-3,20,-5),1.76,1.12)
+mesh(cube,verdigris,-5,46,520,5,7,1.3).rotation.z=.26
+fixture(0,525,10,10,26,57)
+const ferry=group()
+piece(ferry,0xb64220,0,0,0,8,3,23)
+piece(ferry,0xe8e2cb,0,2,0,7,2,18)
+piece(ferry,0x253342,0,2.51,0,7.1,.68,18.2)
+piece(ferry,0xe8e2cb,0,4,0,5,1.52,9)
+piece(ferry,0x27292a,0,5,-3,1.5,3,1.5)
+function cityVisit(park){
+ if(!running)play()
+ reset();pos.set(0,.16,park?-432:419);yaw=face=moveYaw=park?0:Math.PI;pitch=park?.11:-.32;manualUntil=t+3
+ say(park?'CENTRAL PARK':'NEW YORK HARBOR · LIBERTY ISLAND')
+}
+
 for(let z of [40,-120,200])bridges.push(solid(0,z,38,10,13,16,0x665b55))
-for(let i=-14;i<=14;i++)for(let s of [-1,1]){let h=rand()*140+25,m=facades[Math.abs(i)%5][1];block(i*45,h/2,s*580,34,h,33,m);block(s*575,h/2,i*45,31,h,40,m);block(i*45,h+8,s*580,18,16,18,m);block(i*45,h+25,s*580,.71,22,.8,stone)}
+for(let i=-14;i<=14;i++)for(let s of [-1,1]){let h=rand()*140+25,m=facades[Math.abs(i)%5][1];if(Math.abs(i)<5)continue;block(i*45,h/2,s*580,34,h,33,m);block(s*575,h/2,i*45,31,h,40,m);block(i*45,h+8,s*580,18,16,18,m);block(i*45,h+25,s*580,.71,22,.8,stone)}
 
 for(let b of bridges){for(let s of [-1,1]){block(0,14.6,b.z+s*5.02,37,2.2,.05,0x243248);for(let k=-17;k<=17;k+=2)block(k,14.6,b.z+s*5.1,.18,2.42,.18,stone)}
 for(let x=-16;x<=16;x+=4){block(x,12.97,b.z,.24,.24,10,0x2c2931);block(x,12.82,b.z,.11,.07,2.9,white)}}
@@ -632,7 +707,7 @@ else{source=ac.createOscillator();source.type=type;source.frequency.value=hz;fil
 amp.gain.value=0;sp.pan.value=pan;source.connect(filter).connect(amp).connect(sp).connect(channels[group])
 return {source,level:amp.gain,freq:type==='noise'?filter.frequency:source.frequency,pan:sp.pan}}
 function bed(type,hz,q,channel='Ambience'){let o=voice(type,hz,q,0,channel);if(type==='noise')o.source.start(0,Math.random()*2);else o.source.start();return o}
-mix={master,voice,...channels,wind:bed('noise',190,.92,'Wind'),high:bed('noise',460,.85,'Wind'),city:bed('noise',210,.65),rain:bed('noise',4800,.59),tires:bed('noise',880,.85),motor:bed('noise',101,1.35),nextStep:0,nextHorn:3,foot:1,last:{},reverb:echo}
+mix={master,voice,...channels,wind:bed('noise',190,.92,'Wind'),high:bed('noise',460,.85,'Wind'),city:bed('noise',210,.65),rain:bed('noise',4800,.59),tires:bed('noise',880,.85),motor:bed('noise',101,1.35),blades:bed('noise',162,1.8),engine:bed('sine',57,.9),siren:bed('triangle',585,.6),surf:bed('noise',540,.66),nextStep:0,nextHorn:3,foot:1,last:{},reverb:echo}
 adjustAudio();ac.resume()
 }
 function layer(type,hz,end,dur,gain,pan=0,wait=0,rise=.005,q=.8,group='Action'){
@@ -680,11 +755,56 @@ layer('noise',cling?1400:610,120,.14,.26*strength,pan)
 layer('noise',2550*r,650,.154,.046*strength,pan,.016,.01)
 layer('sine',144*r,cling?95:57,.12,.082*strength,pan)
 }
+function incidentAudio(kind,p){
+ if(!mix||muted||!running)return
+ let n=ac.currentTime
+ if(n-(mix.last[kind]??-10)<(kind==='cry'?2.4:.34))return
+ let delta=p.clone().sub(pos),gain=1/(1+delta.length()*.027)
+ if(gain<.09)return
+ mix.last[kind]=n
+ let pan=clamp(delta.normalize().dot(new V(Math.cos(yaw),0,-Math.sin(yaw))),-.8,.8)
+ function fx(type,a,b,d,v,w=0,r=.014,q=.8){layer(type,a,b,d,v*gain,pan,w,r,q)}
+ if(kind==='collapse'){
+  fx('sine',84,27,2.8,.32,0,.08);fx('noise',290,46,4.4,.9,0,.22)
+  for(let i=0;i<14;i++){
+   let delay=i*.145+Math.random()*.15
+   fx('noise',900+Math.random()*3100,145,.53,.19,delay)
+   fx('noise',190,42,.97,.48,delay,.042)
+  }
+ }else if(kind==='metal'){
+  fx('noise',1420,104,.41,.43);fx('triangle',235,46,.31,.11)
+  for(let i=0;i<7;i++)fx('sine',1450+i*233,870+i*179,.21,.018,i*.033)
+ }else{
+  let pitch=260+Math.random()*170
+  for(let i=1;i<=5;i++){
+   fx('sine',pitch*i,pitch*1.46*i,.22,.052/i,.01,.085)
+   fx('sine',pitch*1.46*i,pitch*.69*i,.66,.064/i,.14,.066)
+  }
+  fx('noise',1260,490,.74,.083,.05,.13,2)
+ }
+}
+function responseAudio(m,n,set){
+ let visible=rescueAir.visible&&emergency,dist=visible?rescueAir.position.distanceTo(pos):Infinity
+ let beat=(.5+.5*Math.cos(n*2*Math.PI*14.4))**3
+ let q=visible?1/(1+dist*.021):0
+ set(m.blades.level,.26*q,.29);set(m.engine.level,.046*q,.32)
+ set(m.engine.freq,57+3*Math.sin(n*.56),.22)
+ set(m.blades.freq,162+39*beat,.04)
+ set(m.blades.pan,visible?clamp((rescueAir.position.x-pos.x)*.027,-.75,.75):0,.24)
+ let best=Infinity,vehicle
+ for(let g of [police,...emergencyUnits])if(g.visible){let d=g.position.distanceTo(pos);if(d<best){best=d;vehicle=g}}
+ let amp=vehicle&&best<150?(vehicle===police||vehicle.bounds.speed?.043:.008)/(1+.048*best):0
+ let tone=585+365*(.5+.5*Math.sin(n*(vehicle===police?5.6:3.4)))
+ set(m.siren.freq,tone,.06);set(m.siren.level,amp,.27)
+ set(m.siren.pan,vehicle?clamp(((vehicle.position.x-pos.x)*Math.cos(yaw)-(vehicle.position.z-pos.z)*Math.sin(yaw))*.053,-.8,.8):0,.19)
+ set(m.surf.level,pos.z>413?.094:0,.65)
+}
+
 function audioFrame(){
 if(!mix||muted||!running)return
 let m=mix,n=ac.currentTime,speed=vel.length(),flying=!ground&&!wall&&!ceil,wind=flying&&!room?T.MathUtils.smoothstep(speed,18,49):0,street=1/(1+pos.y*.058)
 function set(a,v,fade=.13){a.setTargetAtTime(v,n,fade)}
-set(m.wind.level,wind*(.063+.004*Math.sin(n*1.32)),wind?.49:.34);set(m.wind.freq,125+wind*137,.48)
+responseAudio(m,n,set);set(m.wind.level,wind*(.063+.004*Math.sin(n*1.32)),wind?.49:.34);set(m.wind.freq,125+wind*137,.48)
 set(m.high.level,wind*wind*.011,.44);set(m.high.freq,350+wind*170,.41)
 set(m.city.level,room?.012:.014+street*.063,.55);set(m.rain.level,storm?(room?.012:.044):0,.95)
 set(m.reverb.gain,.019+street*.042)
@@ -815,6 +935,18 @@ if(i%3)ball(g,hair,0,1.76,-.177,.136,.206,.066)
 else ball(g,hair,0,2.07,-.13,.11,.104,.091)
 for(let side of [-1,1])ball(g,0xb99057,side*.146,1.865,.02,.016,.028,.015)
 }else if(i%4===2)ball(g,hair,0,1.786,.063,.102,.051,.083)
+if(i%4===0){
+ for(let side of [-1,1]){
+  piece(g,0x211f26,side*.061,1.937,.138,.091,.011,.022)
+  piece(g,0x211f26,side*.107,1.914,.063,.012,.012,.156)
+ }
+ piece(g,0x211f26,0,1.917,.145,.033,.009,.012)
+}
+if(i%3===0){
+ let seam=mat(0x343944)
+ piece(g,seam,0,1.305,.177,.014,.49,.014)
+ for(let j of [-1,1])piece(g,seam,j*.136,1.13,.163,.102,.015,.018).rotation.z=j*.33
+}
 let arm=g.limbs[3].lower
 g.item=group(arm)
 g.item.visible=false
@@ -847,6 +979,7 @@ if(job===4&&near){l.rotation.z=1.43+.19*Math.sin(6*t);l.lower.rotation.x=-1.7}
 if(g===actorTalking&&j===1&&!panic){l.rotation.x=-.71;l.lower.rotation.x=-1.02+.29*Math.sin(t*5)}
 if(a.grabbed){l.rotation.x=arm?-2.15:sign*.34;l.lower.rotation.x=arm?-.6:.74}
 }}
+function signalTime(x,z){return t+140+Math.round(x/80)*2.85+Math.round(z/80)*3.52}
 function brakeForCrossing(a,x,z){
 let distance=Math.min(15,4+Math.pow(a.v||0,2)/19)
 for(let p of crowd){if(!p.visible||p.actor?.dead||p.position.y>2)continue
@@ -858,8 +991,17 @@ return false
 
 function traffic(list,pool,isCar,dt){let visible=[];
 for(let a of list){if(a.dead)continue;let {axis,lane,s}=a,cross=lane+(axis?1:-1)*s*(isCar?3.6:10.6),x=axis?a.t:cross,z=axis?cross:a.t,dx=pos.x-x-(a.offset?.x||0),dz=pos.z-z-(a.offset?.z||0),dist=dx*dx+dz*dz,near=pos.y<5&&dist<(isCar?49:9),danger=noise&&Math.hypot(x-noise.x,z-noise.z)<29;
-let redLight=(Math.floor(t/7)%2===axis),at=((a.t*s%80)+80)%80;
+let signal=signalTime(x,z),redLight=(Math.floor(signal/7)%2===axis),at=((a.t*s%80)+80)%80;
 let stop=redLight&&at>64&&at<66
+if(isCar){
+ let distance=80-at,pace=a.v||0,front=list[a.lead],gap=front?((front.t-a.t)*s+810)%810:810
+ let phase=signal%7,closing=phase>5.55&&distance>10&&distance<16
+ let waitLine=distance>=10.4&&distance<11.6+pace*pace/22
+ stop=waitLine&&(redLight||closing||gap<distance+12)
+ if(stop&&distance<10.9){a.v=0}
+ if(gap<6.5+Math.max(0,pace*pace-(front?.v||0)**2)/22)stop=true
+ if(gap<5.9&&front)a.v=Math.min(pace,front.v||0)
+}
 if(isCar&&emergency)for(let truck of emergencyUnits){
  if(!truck.visible)continue
  let p=truck.position,b=truck.bounds,gap=(axis?p.x-x:p.z-z)*s
@@ -872,7 +1014,7 @@ if(isCar&&rush&&['catch','save','fight'].includes(rush.phase)){
 if(danger&&!isCar){a.wait=2.7;a.escape=(axis?x-noise.x:z-noise.z)*s<0?-1:1}
 a.wait=Math.max(0,(a.wait||0)-dt)
 if(isCar){a.brake=Math.max(0,(a.brake||0)-dt);a.kick=Math.max(0,(a.kick||0)-dt);let delta=axis?dx:dz;stop||=danger||a.brake>0||brakeForCrossing(a,x,z)||near&&delta*s>0&&Math.abs(axis?dz:dx)<1.23;
-let lead=list[a.lead];if(lead&&((lead.t-a.t)*s+810)%810<7)stop=true;a.v=stop?Math.max(0,(a.v||0)-dt*(a.brake?38:13)):Math.min(13,(a.v||0)+dt*5)}
+let lead=list[a.lead];a.v=stop?Math.max(0,(a.v||0)-dt*(a.brake?38:13)):Math.min(13,(a.v||0)+dt*5)}
 else a.v=a.wait?4.8:near||stop||a.chat>t?0:a.speed;if(!isCar&&a.jog&&a.v>0&&!a.wait)a.v=3.3;if(!isCar)a.walkPhase=((a.walkPhase||0)+dt*Math.min(12,a.v*4.4))%6.283185
 if(a.offV){a.offset.addScaledVector(a.offV,dt);a.offV.multiplyScalar(Math.exp(-dt*2.2));if(a.offV.length()<.1)a.offV=null}
 if(!a.parked&&!a.grabbed&&!a.wreck&&!(a.insideUntil>t)&&a.offset&&!a.offV)a.offset.multiplyScalar(Math.exp(-dt*.48))
@@ -938,6 +1080,7 @@ if(p.y>.44){child.rotation.z+=amt*.81;child.rotation.x+=amt*.4;p.y+=amt*.2}
 }}
 }
 function collapseTower(o){
+incidentAudio('collapse',new V(o.x,pos.y,o.z));incidentAudio('cry',new V(o.x,0,o.z))
 let b=o.boxes[0],w=b.w*2,d=b.d*2,rows=Math.max(3,Math.ceil(b.h/9)),storyH=b.h/rows,wallMat=o.parts.find(([g,i,m])=>m.elements[5]===b.oh)?.[0].material||mat(0x504c4a)
 let zero=new T.Matrix4().makeScale(0,0,0)
 for(let [g,i] of o.parts){g.setMatrixAt(i,zero);g.instanceMatrix.needsUpdate=true}
@@ -999,7 +1142,7 @@ let mission=()=>{let a=story[chapter];return a&&tops.find(b=>b.x===a[0]&&b.z===a
 let beacon=group();piece(beacon,new T.MeshBasicMaterial({color:0xffbf36,transparent:true,opacity:.35}),0,26,0,1,52,1);mesh(new T.OctahedronGeometry(1.45),gold,0,5,0,1,1,1,beacon)
 let combo=0,lastHit=-1,slow=0,dodgeReady=0;let stage=$('panel'),hitTimer=0,shots=[],punch=0,stunned=0;
 function pause(title='PAUSED',desc='Explore at your own pace. Follow the gold marker for the next chapter.'){
-jumpHold=keyCharge=throwStart=-1;keyLook.set(0,0);drag=null;mouseHands=0;mouseAimUntil=-1;stopMouse();if(running)release();running=false;document.querySelector('main').hidden=false;keys={};if(mix){adjustAudio();clearTimeout(suspendTimer);suspendTimer=setTimeout(()=>{if(!running)ac.suspend()},260)};speech?.cancel();$('head').textContent=title;stage.hidden=false;stage.querySelector('small').textContent='SPIDER-MAN   /   '+(story[chapter]?.[2]||'FREE ROAM');stage.querySelector('p').innerHTML='<strong>U / RB · Options &nbsp; Space / A · Resume<br>↑ ↓ / D-pad scroll controls</strong><br>'+desc+'<br><br>1 apartment · 2 college · 3 chase · Enter resume<br>Arrows / right stick look · V / RS follow or free<br>− / + or View + left stick vertical zoom · 0 / View + RT recenter<br>Mouse left / right · swing with that hand · both for double web<br>Move mouse to steer · release to launch · Free cursor · 8 toggle mouse capture · [ ] sensitivity<br>Left / right Shift swing · both Shift keys double web<br>Hold Space and release for power jump<br>J ×3 front kick · J ×4 spin kick · J J E launcher · Q then J counter · N focus<br>Hold T + right Shift, release Shift to throw harder<br>J / middle click · strike &nbsp; K · web shot &nbsp; Q · dodge<br>C · cling under a skybridge &nbsp; X · ground slam<br>O / View + RS switch identity · Enter / D-pad right interact<br>L / D-pad ↓ exit from anywhere indoors<br>Hold Enter / D-pad → during a high-speed impact to breach<br>Paused D-pad ← home · → college<br>WASD move · Z walk · Space jump · F flip · Ctrl dive<br>Hold W against a wall to climb. E zips to a roof.<br>Hold T and drag to pull · K pin · Aim up + K suspend<br>J throw · Shift swing<br>B hero / menace · H rescue · M storm · Y skip 3 hours<br>I clean capture · V follow camera · G graphics · R reset · Shift + N restart story<br><br><strong>XBOX</strong> &nbsp; Left stick move · Right stick look<br>A jump · B dodge · X punch / throw · Y zip<br>LT / L2 left swing · RT / R2 right swing<br>LT + RT or both Shift keys · double web pull<br>Release on the rise · roof jump / A · stronger push · LB tether · RB web shot<br>LB + RB pin to wall · Aim up to suspend<br>Hold LB · Aim with right stick · Squeeze RT and release to throw<br>RB under skybridge to cling or drop<br>Menu pause · LS walk · RS camera<br>D-pad ↑ rescue · ↓ suit · ← rain · → time<br><br><strong>COMBINATIONS</strong><br>Hold A then release · power jump<br>X ×3 front kick · X ×4 spin kick · X X Y launcher · X in air aerial kick<br>B then X counter · View + X combat focus<br>9 / View + Menu emergency response<br>View + LT advance time · View + RS change identity<br>View + A flip · View + B slam · View + LS dive<br>View + Y reset · View + LB cling · View + RB mute<br>View + ↑ hide HUD · ↓ graphics · ← / → volume<br>Red markers · save residents &nbsp; Blue · web the car 3 times<br>D-pad up / down scroll this menu';$('go').textContent='CONTINUE / A'}
+jumpHold=keyCharge=throwStart=-1;keyLook.set(0,0);drag=null;mouseHands=0;mouseAimUntil=-1;stopMouse();if(running)release();running=false;document.querySelector('main').hidden=false;keys={};if(mix){adjustAudio();clearTimeout(suspendTimer);suspendTimer=setTimeout(()=>{if(!running)ac.suspend()},260)};speech?.cancel();$('head').textContent=title;stage.hidden=false;stage.querySelector('small').textContent='SPIDER-MAN   /   '+(story[chapter]?.[2]||'FREE ROAM');stage.querySelector('p').innerHTML='<strong>U / RB · Options &nbsp; Space / A · Resume<br>↑ ↓ / D-pad scroll controls</strong><br>'+desc+'<br><br>4 Central Park · 5 Liberty Harbor · Paused LB + ↑ / ↓<br>1 apartment · 2 college · 3 chase · Enter resume<br>Arrows / right stick look · V / RS follow or free<br>− / + or View + left stick vertical zoom · 0 / View + RT recenter<br>Mouse left / right · swing with that hand · both for double web<br>Move mouse to steer · release to launch · Free cursor · 8 toggle mouse capture · [ ] sensitivity<br>Left / right Shift swing · both Shift keys double web<br>Hold Space and release for power jump<br>J ×3 front kick · J ×4 spin kick · J J E launcher · Q then J counter · N focus<br>Hold T + right Shift, release Shift to throw harder<br>J / middle click · strike &nbsp; K · web shot &nbsp; Q · dodge<br>C · cling under a skybridge &nbsp; X · ground slam<br>O / View + RS switch identity · Enter / D-pad right interact<br>L / D-pad ↓ exit from anywhere indoors<br>Hold Enter / D-pad → during a high-speed impact to breach<br>Paused D-pad ← home · → college<br>WASD move · Z walk · Space jump · F flip · Ctrl dive<br>Hold W against a wall to climb. E zips to a roof.<br>Hold T and drag to pull · K pin · Aim up + K suspend<br>J throw · Shift swing<br>B hero / menace · H rescue · M storm · Y skip 3 hours<br>I clean capture · V follow camera · G graphics · R reset · Shift + N restart story<br><br><strong>XBOX</strong> &nbsp; Left stick move · Right stick look<br>A jump · B dodge · X punch / throw · Y zip<br>LT / L2 left swing · RT / R2 right swing<br>LT + RT or both Shift keys · double web pull<br>Release on the rise · roof jump / A · stronger push · LB tether · RB web shot<br>LB + RB pin to wall · Aim up to suspend<br>Hold LB · Aim with right stick · Squeeze RT and release to throw<br>RB under skybridge to cling or drop<br>Menu pause · LS walk · RS camera<br>D-pad ↑ rescue · ↓ suit · ← rain · → time<br><br><strong>COMBINATIONS</strong><br>Hold A then release · power jump<br>X ×3 front kick · X ×4 spin kick · X X Y launcher · X in air aerial kick<br>B then X counter · View + X combat focus<br>9 / View + Menu emergency response<br>View + LT advance time · View + RS change identity<br>View + A flip · View + B slam · View + LS dive<br>View + Y reset · View + LB cling · View + RB mute<br>View + ↑ hide HUD · ↓ graphics · ← / → volume<br>Red markers · save residents &nbsp; Blue · web the car 3 times<br>D-pad up / down scroll this menu';$('go').textContent='CONTINUE / A'}
 function play(){exitOptions();if(titleOpen){dismissTitle();reset()}last=performance.now();running=true;document.querySelector('main').hidden=cleanView;stage.hidden=true;startAudio()}
 function complete(){release();karma(12);let a=story[chapter++];try{localStorage.setItem("aurora-chapter",chapter)}catch{};if(chapter===5||chapter===7){for(let m of [red,chest,mask.material])m.color.setHex(chapter===5?0x25263a:0xffffff);blue.color.setHex(chapter===5?0x101223:0x103765)}alignment();health=100;if(boss)scene.remove(boss);boss=null;shots.forEach(s=>scene.remove(s));shots=[];pause(story[chapter]?.[2]||'CITY SAFE',a[3])}
 function spawnBoss(){let a=story[chapter],b=mission(),g=boss=group(),c=a[4];g.position.set(b.x,b.h+.15,b.z);g.hp=100;g.cool=1.6;g.scale.setScalar(chapter===5?.79:chapter===7?.69:.575)
@@ -1152,12 +1295,20 @@ function anchorDetail(line,a){
  let axis=Math.abs(a.x-b.x)-b.w>Math.abs(a.z-b.z)-b.d?'x':'z'
  let outward=new V();outward[axis]=Math.sign(a[axis]-b[axis])
  let across=new V(outward.z,0,-outward.x),pts=[],last
- for(let i=0;i<=10;i++){
-  let angle=i*.62831853,r=.32+.15*Math.sin(i*1.885)
+ let rings=[]
+ for(let i=0;i<13;i++){
+  let angle=i*2*Math.PI/13,r=.81+.19*Math.sin(i*8.13)
   let tip=across.clone().multiplyScalar(r*Math.cos(angle)).addScaledVector(up,r*Math.sin(angle))
-  let mid=tip.clone().multiplyScalar(.56).addScaledVector(outward,.037)
-  if(i)pts.push(outward.clone().multiplyScalar(.19),mid,mid,tip,last,mid)
-  last=mid
+  let row=[outward.clone().multiplyScalar(.54)]
+  for(let j=1;j<=4;j++){
+   let u=j/4,next=tip.clone().multiplyScalar(u).addScaledVector(outward,.43*(1-u)**3)
+   pts.push(row[j-1],next);row.push(next)
+  }
+  rings.push(row)
+ }
+ for(let i=0;i<13;i++)for(let j=1;j<=3;j++){
+  let a=rings[i][j],b=rings[(i+1)%13][j],mid=a.clone().lerp(b,.5).multiplyScalar(.86)
+  pts.push(a,mid,mid,b)
  }
  fan.position.copy(a).addScaledVector(outward,.024)
  fan.geometry.setFromPoints(pts);fan.geometry.computeBoundingSphere()
@@ -1195,7 +1346,12 @@ function pairConstraint(w,dt){
 function webArm(i,target,share){
 let arm=arms[i],side=i?1:-1
 let aim=upperChest.worldToLocal(target.clone()).sub(arm.position).normalize()
-let pole=new V(side*.56,-.54,.92)
+// Reach around the rib cage when the fixed anchor passes behind a shoulder.
+ if(!web.anchors&&aim.x*side<-.25&&Math.abs(aim.y)<.63){
+  aim.z=(aim.z<0?-1:1)*Math.max(.68,Math.abs(aim.z))
+  aim.x=side*-.24;aim.normalize()
+ }
+ let pole=new V(side*.56,-.54,.92)
 pole.addScaledVector(aim,-pole.dot(aim))
 if(pole.lengthSq()<.04){pole.set(side,0,0);pole.addScaledVector(aim,-pole.dot(aim))}
 pole.normalize()
@@ -1455,6 +1611,13 @@ if(ground||web||wall||ceil||zip||slamming)ballistic=false;let old=pos.clone(),ol
 if(ceil){vel.copy(input).multiplyScalar(5);pos.addScaledVector(vel,dt);if(!inside(ceil,pos,-.6))ceil=null}
 else if(zip){let dir=zip.clone().sub(pos);if(dir.y>1){let horizontal=Math.hypot(dir.x,dir.z);if(horizontal>0){let slope=Math.min(1,Math.max(0,horizontal-30)/dir.y);dir.x*=slope;dir.z*=slope}}vel.copy(dir).normalize().multiplyScalar(52);if(zip.distanceTo(pos)<2){vel.set(0,3,0);zip=null}pos.addScaledVector(vel,dt)}
 else{
+if(oldWall&&web&&lock<=0&&lineVector(web).dot(oldWall)>.12&&input.dot(oldWall)>-.52){
+ let outward=oldWall.clone()
+ vel.addScaledVector(outward,Math.max(0,6-vel.dot(outward)))
+ web.len=pos.distanceTo(web.a)
+ if(web.anchors)web.lengths=web.anchors.map(a=>a.distanceTo(pos))
+ wall=oldWall=null;lock=.16
+}
 if(oldWall&&lock<=0){
 rideTime+=dt
 let inward=input.dot(oldWall),along=input.clone().addScaledVector(oldWall,-inward)
@@ -1479,6 +1642,7 @@ else{let speed=keys.KeyZ?1.55:ordinary?3.6:room?5.1:8.6;if(ground&&lock<=0){vel.
 else if(ballistic)steerJump(dt);else vel.addScaledVector(input,dt*8);vel.y-=dt*(keys.ControlLeft?65:26)}
 let speed=Math.hypot(vel.x,vel.z);if(speed>55){vel.x*=55/speed;vel.z*=55/speed}pos.addScaledVector(vel,dt);if(web?.anchors&&!oldWall)pairConstraint(web,dt);else if(web&&!oldWall){let radius=pos.distanceTo(web.a);if(radius>web.len){let n=pos.clone().sub(web.a).divideScalar(radius);pos.addScaledVector(n,web.len-radius);let out=Math.max(0,vel.dot(n));vel.addScaledVector(n,-out);if(out>0&&vel.lengthSq()>9)vel.setLength(Math.sqrt(vel.lengthSq()+.88*out*out))}}}
 ground=false;wall=null;let floor=Math.abs(pos.x-Math.round(pos.x/80)*80)>8&&Math.abs(pos.z-Math.round(pos.z/80)*80)>8?.155:.012;
+if(Math.abs(pos.z)>417)floor=.158
 if(room){
 let b=room.b;floor=room.y+.014
 if(Math.abs(pos.x-b.x)<1.97&&pos.z>b.z+b.d-.86&&vel.z>0){exitToStreet();return}
@@ -1498,7 +1662,11 @@ pos[axis]=b[axis]+sgn*((axis==='x'?b.w:b.d)-3.45);vel.multiplyScalar(.22);vel.y=
 pos[axis]=b[axis]+sgn*((axis==='x'?b.w:b.d)+.285);vel[axis]=0;
 if((lock<=0||web)&&!ceil&&!ordinary&&!slamming){
 wall=new V();wall[axis]=sgn
-if(zip){vel.y=26;wall=null}
+if(web&&lineVector(web).dot(wall)>.12&&input.dot(wall)>-.52){
+ vel.addScaledVector(wall,clamp(wallSpeed*.36,4,11))
+ vel.y=clamp(vel.y+Math.max(0,wallSpeed)*.27,-21,27)
+ wall=null;lock=.14
+}else if(zip){vel.y=26;wall=null}
 else if(!oldWall||wall.dot(oldWall)<.9){
 rideTime=0;lock=0
 if(web||wallSpeed>10){
@@ -1513,7 +1681,12 @@ rideHeading.copy(vel.lengthSq()>.25?vel:up).normalize()
 }
 if(!room)floor=contact(old,bodyContact(old,floor),dt);if(pos.y<=floor+.01&&vel.y<=0){if(vel.y< -5){landingTime=t;landingLoad=clamp(Math.sqrt(.5*athlete.mass*vel.y**2/17500),.23,1)}if(vel.y< -4)footfall(Math.min(2.6,-vel.y*.115));pos.y=floor;ground=true;if(slamming){impact(pos,menace?3:1);if(menace)karma(-5);if(boss&&pos.distanceTo(boss.position)<10){stunned=1.2;boss.hp=Math.max(1,boss.hp-28)}}slamming=false;vel.y=0}
 if(oldWall&&!wall&&!zip){if(vel.y>1){vel.addScaledVector(oldWall,-6);vel.y=clamp(vel.y*.54,4,13)}else vel.addScaledVector(oldWall,3);lock=.15;if(web){web.len=pos.distanceTo(web.a);if(web.anchors)web.lengths=web.anchors.map(a=>pos.distanceTo(a));else web.age=0}}
-pos.x=clamp(pos.x,-413,413);pos.z=clamp(pos.z,-413,413)
+pos.x=clamp(pos.x,-413,413);pos.z=clamp(pos.z,-560,558)
+if(pos.z< -417&&Math.abs(pos.x)>93){if(old.z>=-417)pos.z=-417;else pos.x=clamp(pos.x,-93,93)}
+if(pos.z>417){
+ let edge=pos.z>=482?45:4.44
+ if(Math.abs(pos.x)>edge){if(old.z<=417)pos.z=417;else if(old.z>=482&&pos.z<482)pos.z=482;else pos.x=clamp(pos.x,-edge,edge)}
+}
 }
 let cameraZoom=1,keyLook=new T.Vector2(),keyCharge=-1,throwStart=-1
 let autoCam=true,manualUntil=-1,moveYaw=0,moveSig='',followDist=4,focusPoint=null
@@ -1672,7 +1845,10 @@ function swingBeat(ahead,lineY,load,dt){
  const accel=clamp((vel.y-previousSpeed.y)/Math.max(.008,dt),-35,65)
  const falling=T.MathUtils.smoothstep(-vel.y,1,24)
  const braking=T.MathUtils.smoothstep(accel,0,42)
- const effective=load*(.48+.52*braking)
+ const support=T.MathUtils.smoothstep(lineY,.01,.65)*(.27+.73*braking)
+ const effective=load*(.22+.78*support)
+ const descent=falling*(1-.84*support)
+ web.diveWeight=T.MathUtils.damp(web.diveWeight??descent,descent,9,dt)
  web.strain=T.MathUtils.damp(web.strain??effective,effective,12,dt)
  web.drop=T.MathUtils.damp(web.drop??falling,falling,11,dt)
  web.catchLoad=T.MathUtils.damp(web.catchLoad??0,braking*falling,10,dt)
@@ -1681,7 +1857,7 @@ function swingBeat(ahead,lineY,load,dt){
  const catchWeight=Math.exp(-web.age*6)
  // A launch upward is not yet the rising half of a pendulum.
  const clearance=1-T.MathUtils.smoothstep(ahead,-.14,.36)
- const pump=T.MathUtils.smoothstep(travel,.42,.83)*(.13+.87*clearance)*T.MathUtils.smoothstep(web.age,.08,.38)
+ const pump=(1-web.diveWeight)*T.MathUtils.smoothstep(travel,.42,.83)*(.13+.87*clearance)*T.MathUtils.smoothstep(web.age,.08,.38)
  const crest=T.MathUtils.smoothstep(travel,.76,1)
  const arc=Math.sin(Math.PI*travel)
  const coil=Math.sin(Math.PI*pump)
@@ -1693,7 +1869,7 @@ let across=ropeDir.x*Math.cos(face)-ropeDir.z*Math.sin(face)
 let forwardPull=-ropeDir.x*Math.sin(face)-ropeDir.z*Math.cos(face)
 let handSign=web.hand?1:-1
 let lateral=Math.abs(across)
-web.bracing=!web.anchors&&web.age>.09&&lateral>(web.bracing?.21:.33)&&speed>5&&ropeDir.y>.04
+web.bracing=web.diveWeight<.52&&!web.anchors&&web.age>.09&&lateral>(web.bracing?.21:.33)&&speed>5&&ropeDir.y>.04
 web.grip=T.MathUtils.damp(web.grip||0,web.bracing?1:0,web.bracing?10:12,dt)
 web.effort=T.MathUtils.damp(web.effort||0,clamp(.68*reachPose.tension+.32*lateral+.37*web.catchLoad,0,1),9,dt)
 let exert=web.grip*web.effort
@@ -1703,7 +1879,7 @@ mask.rotation.x-=.12*exert
 let {sweep,tension:strain,catch:grab,pump,crest,arc,coil}=reachPose
 let direction=web.anchors?clamp(across+((web.balance??.5)-.5)*.8,-1,1):handSign
 let twist=direction*(.35-.62*pump+.14*grab+.21*web.drop-.16*web.catchLoad)
-body.rotation.y=-twist*.51+handSign*.23*exert
+body.rotation.y=-twist*.51+handSign*.23*exert-.48*across*web.diveWeight
 body.rotation.z+=direction*(.055*arc-.085*pump)
 mask.rotation.y=clamp(-twist*.42-across*.23,-.5,.5)
 mask.rotation.x+=.09*(1-pump)+.12*coil-.07*strain
@@ -1713,8 +1889,8 @@ if(!web.anchors){
 let arm=arms[1-web.hand],side=-handSign
 let bank=clamp(across*handSign,-1,1)
 let lag=clamp(jointRates.hip*.065,-.26,.32)
-let trail=clamp(.34+.34*strain+.21*arc-.24*web.drop-.91*pump+.22*crest+lag,.06,1.15)
-let open=clamp(.22+.17*arc+.17*bank+.11*grab-.13*pump,.14,.63)
+let trail=clamp(.62*web.diveWeight+.34+.34*strain+.21*arc-.24*web.drop-.91*pump+.22*crest+lag,.06,1.15)
+let open=clamp(.29*web.diveWeight+.22+.17*arc+.17*bank+.11*grab-.13*pump,.14,.63)
 let upper=new V(side*Math.sin(open),-Math.cos(open)*Math.cos(trail),Math.cos(open)*Math.sin(trail))
 let hinge=new V(Math.cos(open),side*Math.sin(open)*Math.cos(trail),-side*Math.sin(open)*Math.sin(trail))
 let y=upper.negate(),back=hinge.clone().cross(y)
@@ -1770,6 +1946,11 @@ let fall=web.drop,absorb=web.catchLoad
 lean=clamp(.49*angle+.045*rushFactor-.5*pump+.19*crest-.24*fall-.18*absorb+.12*grab,-.71,.74)
 bend=.93+.34*grab+.62*fall+.36*absorb-.64*arc*load+.7*coil-.51*pump+.84*crest
 hip=.15+.23*grab+.41*fall+.44*absorb-.18*arc+1.16*pump+.23*coil+.21*crest
+// Fold into the descent, then let tension lift the shoulders before the legs follow.
+let down=web.diveWeight
+lean=T.MathUtils.lerp(lean,clamp(.61+.62*Math.atan2(Math.max(0,-vel.y),Math.max(4,speed)),.63,1.48),down)
+hip=T.MathUtils.lerp(hip,.34+.25*absorb+.19*grab,down)
+bend=T.MathUtils.lerp(bend,.88+.31*grab+.47*absorb,down)
 body.rotation.z=clamp(-.84*(line.x*Math.cos(face)-line.z*Math.sin(face)),-.65,.65)
 }
 loadedPose(dt,hip,bend,lean)
@@ -1787,7 +1968,7 @@ arm.joint.rotation.set(dive?.09:.36+.74*tuck+.18*apex,0,dive?0:-side*(.13+.18*dr
 function pose(dt){
 for(let l of legs)l.joint.rotation.set(0,0,0);for(let a of arms)a.joint.rotation.set(0,0,0)
 sun.target.position.copy(pos);sun.position.copy(pos).add(new V(-122,138,-175))
-for(let a of [0,1])for(let light of signals[a]){light.material=signalMats[Math.floor(t/7)%2===a?0:1];light.visible=light.position.distanceToSquared(pos)<18000}
+for(let a of [0,1])for(let light of signals[a]){light.material=signalMats[Math.floor(signalTime(light.position.x,light.position.z)/7)%2===a?0:1];light.visible=light.position.distanceToSquared(pos)<18000}
 
 let speed=Math.hypot(vel.x,vel.z),crawl=!!wall||!!ceil,air=!ground&&!crawl,desired=wall?Math.atan2(wall.x,wall.z):speed>.4?Math.atan2(-vel.x,-vel.z):face;
 face+=Math.atan2(Math.sin(desired-face),Math.cos(desired-face))*(1-Math.exp(-dt*12))
@@ -1892,7 +2073,7 @@ anchorDetail(leftLine,web?.anchors?.[0])
 anchorDetail(rope,web&&!link&&(end===web.a||end===web.anchors?.[1])?end:null)
 shadow.visible=ground;shadow.position.copy(pos);shadow.position.y+=.025
 viewHeight=T.MathUtils.damp(viewHeight,idle&&pos.y>2&&!boss?.76:1.06,8,dt)
-let aim=pos.clone().addScaledVector(up,viewHeight),dir=forward().multiplyScalar(-Math.cos(pitch));dir.y=Math.sin(pitch)
+let aim=pos.clone().addScaledVector(up,viewHeight+(pos.z>417&&pos.z<482&&autoCam&&!manualCameraActive()?.42:0)),dir=forward().multiplyScalar(-Math.cos(pitch));dir.y=Math.sin(pitch)
 shoulderOffset=T.MathUtils.damp(shoulderOffset,!room&&ground&&!wall&&!link&&!boss&&pos.y<2?.295:0,7,dt)
 aim.x+=Math.cos(yaw)*shoulderOffset;aim.z-=Math.sin(yaw)*shoulderOffset;aim.y-=shoulderOffset*.156
 if(room&&ordinary){aim.x+=Math.cos(yaw)*.42;aim.z-=Math.sin(yaw)*.42;aim.y+=.16}
@@ -2085,6 +2266,15 @@ box(-.1,1.7,0,1.91,3.4,.11,accent,true);label('QUEENS',-.1,2.31,.08,1.55)}
 for(let side of [-1,1])for(let j of [-1,1]){
 let x=side*(w+6)*.5,z=j*d*.55;table(x,z);npc(j>0?5:7,x,z-1.3)
 box(x,.024,z,6,.028,5.55,accent);box(x+2.5,1.16,z,1.4,2.29,.69,oak,true)}
+// Reception desk, directory and background activity by the entrance.
+for(let side of [-1,1]){
+ let x=side*4.3,z=d-4.8
+ box(x,.49,z,2.45,.98,.74,oak,true);box(x,1.02,z,2.54,.088,.83,ivory)
+ box(x,1.3,z,.64,.42,.08,black);box(x,1.325,z+.045,.57,.31,.01,0x365278)
+ for(let k=0;k<4;k++)box(x+.73,1.09+.066*k,z,.37,.06,.53,[0x7a3835,0xb8a079,0x38526b,0xd7d2bb][k])
+ npc(side<0?12:18,x,z-.87)
+ label(side<0?'RECEPTION':campus?'STUDENT SERVICES':'RESIDENT SERVICES',x,2.71,z-1.23,2.79)
+}
 if(!incoming){pos.set(b.x,y+.014,b.z+d-4.07);yaw=face=0;vel.set(0,0,0)}else pos.y=y+.03
 if(campus)talk('Lecturer','Take the center aisle and meet me at the board.',1,room.teacher)
 say(landmark(b)+' • Floor '+(level+1))
@@ -2108,6 +2298,7 @@ if(ordinary){hero.visible=false;peter.position.copy(pos);peter.rotation.y=face+M
 animatePerson(peter,{v:vel.length(),walkPhase:cycle*1.62,wait:0},0,false)}
 if(room?.b.owner.dead)leaveRoom()
 let prompt=room?room.tasks.find(q=>q.p.distanceTo(pos)<2.72)?.name:doorNear()?'Enter '+landmark(doorNear()):''
+if(room)for(let g of room.occupants){if(g!==room.teacher)g.rotation.z=.013*Math.sin(1.7*t+g.position.x)}
 if(room?.teacher)room.teacher.limbs[1].rotation.x=-1.22+.42*Math.sin(t*2)
 if(lab){let pct=50+47*Math.sin((t-lab.start)*2.9);$('lab').hidden=false;$('needle').style.left=pct+'%';prompt='Sync at center • '+lab.score+' / 3'}else $('lab').hidden=true
 $('context').textContent=prompt?'Enter / D-pad right   ·   '+prompt:''
@@ -2410,6 +2601,7 @@ function streetContacts(dt){
   if(!g?.visible||g.parent!==scene||g.position.y>2.1||g.actor?.grabbed||g.actor?.dead||g.hp===0||g===link?.obj||flights.has(g)||restraints.has(g))return
   let p=g.position;walkers.push({g,p,startX:p.x,startZ:p.z})
  }
+ for(let {g} of residents)add(g);for(let {owner,dog} of dogWalks){add(owner);add(dog)}
  for(let g of crowd)add(g)
  for(let g of opponents)add(g)
  for(let a of callouts)if(a.gang)add(a.victim)
@@ -2426,7 +2618,11 @@ function streetContacts(dt){
     if(px<=0||pz<=0)continue
     let k=px<pz?'x':'z',push=(k==='x'?px:pz)*(Math.sign(k==='x'?dx:dz)||1)
     a.p[k]+=push*(b.movable?.5:1);if(b.movable)b.p[k]-=push*.5
-    for(let v of [a,b])if(v.movable){v.g.actor.brake=.4;v.g.actor.v=0}
+    for(let v of [a,b])if(v.movable){
+ let actor=v.g.actor,other=v===a?b:a
+ let behind=(other.p[v.axis]-v.p[v.axis])*actor.s>0
+ if(behind&&(!other.movable||other.axis===v.axis||Math.floor(signalTime(v.p.x,v.p.z)/7)%2===actor.axis)){actor.brake=.09;actor.v=0}
+}
    }
   }
   for(let i=0;i<walkers.length;i++){
@@ -2497,6 +2693,46 @@ if(u>7&&!q.arrived){q.arrived=true;talk('Dispatch','Medical and fire crews on sc
 if(u>54)emergency=null}
 
 let rush=null
+const residents=[]
+for(let [i,b] of [home,school,...tops.filter(b=>b!==home&&b!==school&&b.x===120&&!b.owner.dead).slice(0,3)].entries()){
+ let g=citizen(14+i);g.visible=false;residents.push({b,g,i})
+}
+const dogWalks=[]
+for(let i=0;i<4;i++){
+ let owner=citizen(22+i),dog=group(),coat=[0x935833,0xe0b77e,0x443832,0xb87d51][i],paws=[]
+ ball(dog,coat,0,.41,0,.16,.18,.37);ball(dog,coat,0,.58,.32,.175,.19,.19);ball(dog,0x211919,0,.55,.51,.087,.064,.075)
+ piece(dog,0x981b25,0,.51,.235,.29,.057,.22)
+ for(let s of [-1,1]){
+  ball(dog,0x372723,s*.16,.59,.29,.056,.16,.085);ball(dog,0x1d1919,s*.081,.63,.47,.026,.027,.025)
+  for(let z of [-.21,.21])paws.push(ball(dog,coat,s*.092,.21,z,.052,.22,.057))
+ }
+ let tail=ball(dog,coat,0,.53,-.41,.047,.21,.05);tail.rotation.x=-.78
+ dogWalks.push({owner,dog,paws,tail,i})
+}
+function localLife(){
+ for(let {b,g,i} of residents){
+  let cycle=(t+7*i)%30,insideNow=cycle>10&&cycle<18,visit=room?.b===b&&room.level===0
+  g.visible=!b.owner.dead&&(visit?insideNow:!room&&!insideNow&&pos.distanceToSquared(new V(b.x,0,b.z+b.d))<95*95)
+  if(!g.visible)continue
+  let x=0,z=b.d+.62
+  if(visit)z-=1.5+4*Math.sin((cycle-10)*Math.PI/8)
+  else{let u=cycle<=10?1-cycle/10:(cycle-18)/12;x=(i%2?-1:1)*Math.max(0,u-.3)*18;z+=Math.min(1,u/.3)*3.8}
+  g.position.set(b.x+x,visit?room.y:.15,b.z+z)
+  g.rotation.set(0,visit?(cycle<14?Math.PI:0):Math.abs(x)>.01?(i%2?-1:1)*(cycle<10?-1:1)*Math.PI*.5:cycle<10?Math.PI:0,0,'YXZ')
+  animatePerson(g,{v:1.4,walkPhase:t*6},i,false)
+ }
+ for(let {owner,dog,paws,tail,i} of dogWalks){
+  owner.visible=dog.visible=!room&&pos.z< -310
+  if(!owner.visible)continue
+  let u=t*.035+i*1.57+1.17,x=(i%2?1:-1)*(1.17+.3*Math.sin(2*u)),z=-489+60*Math.sin(u),dir=Math.cos(u)>0?1:-1
+  owner.position.set(x,.15,z);owner.rotation.set(0,dir===1?0:Math.PI,0,'YXZ')
+  animatePerson(owner,{v:1.9,walkPhase:t*7},i,false)
+  dog.position.set(x+Math.sign(x)*.86,.14,z+dir*.76);dog.rotation.y=owner.rotation.y
+  paws.forEach((p,j)=>p.rotation.x=.63*Math.sin(t*10+(j===1||j===2?Math.PI:0)))
+  tail.rotation.z=.55*Math.sin(t*9)
+ }
+}
+
 const runner=citizen(13),flare=group(),aimRing=mesh(new T.TorusGeometry(.94,.038,6,40),mint,0,0,0,1,1,1,flare)
 runner.visible=flare.visible=false
 let criminals=[citizen(7),citizen(11)]
@@ -2703,7 +2939,7 @@ for(let o of bridges){c.fillStyle='#65d8dd';c.fillRect(o.x-o.w,o.z-o.d,2*o.w,2*o
 if(b){let d=beacon.position.clone().sub(pos);d.y=0;d.clampLength(0,183);c.fillStyle='#ffd25a';c.beginPath();c.arc(pos.x+d.x,pos.z+d.z,10,0,7);c.fill()}
 if(rescue){let offset=evac.position.clone().sub(pos);offset.y=0;offset.clampLength(0,172);c.fillStyle='#50ffdd';c.fillRect(pos.x+offset.x-9,pos.z+offset.z-9,18,18)}
 streetMap(c);c.restore();c.fillStyle='#fff';c.beginPath();c.moveTo(120,107);c.lineTo(129,131);c.lineTo(120,126);c.lineTo(111,131);c.fill()
-$('area').textContent=Math.abs(pos.x)>305?'WATERFRONT':pos.z>80?'MIDTOWN':pos.z< -100?'UPTOWN':'CENTRAL'
+$('area').textContent=pos.z< -417?'CENTRAL PARK':pos.z>481?'LIBERTY ISLAND':pos.z>417?'NY HARBOR':Math.abs(pos.x)>305?'WATERFRONT':pos.z>80?'MIDTOWN':pos.z< -100?'UPTOWN':'CENTRAL'
 $('count').textContent='♥ '+health
 $('info').innerHTML='<strong>'+mode+' · '+Math.round(pos.y)+' M</strong><br>'+(rush?'THE GETAWAY / '+rush.phase.toUpperCase():b?(chapter+1)+' / 8 &nbsp; '+story[chapter][2]+' · '+Math.round(pos.distanceTo(beacon.position))+' m':'FREE ROAM')+'<br>'+(menace?'MENACE':'HERO')+' · Rep '+rep+(rescue?'<br>◆ '+(rescue===1?'Rescue':'Evacuate')+' · '+Math.round(pos.distanceTo(evac.position))+' m':'')
 if(nearestCall)$('info').innerHTML+='<br><span style="color:'+nearestCall.color+'">◆ '+nearestCall.name+' · '+Math.round(nearestCall.point.distanceTo(pos))+' m</span>'
@@ -2713,6 +2949,7 @@ onkeydown=e=>{
  let k=e.code
  if((e.repeat&&(running||!['ArrowUp','ArrowDown'].includes(e.code)))||e.altKey||e.metaKey)return
  if(!running){
+  if(optionIndex<0&&(k==='Digit4'||k==='Digit5')){cityVisit(k==='Digit4');return}
   if(k==='KeyU'||optionIndex>=0){
    let button={KeyU:5,ArrowUp:12,ArrowDown:13,ArrowLeft:14,ArrowRight:15,Enter:0,Space:0,Escape:1}[k]
    if(button!=null){e.preventDefault();let d=[];d[button]=true;padOptions(d)}
@@ -2729,6 +2966,7 @@ onkeydown=e=>{
   sensitivity=clamp(sensitivity+(k==='BracketLeft'?-.1:.1),.3,2)
   say('MOUSE '+Math.round(100*sensitivity)+'%');return
  }
+ if(k==='Digit4'||k==='Digit5'){cityVisit(k==='Digit4');return}
  if(k==='Digit8'){
   captureWanted=!captureWanted
   if(captureWanted)enableMouse()
@@ -2934,7 +3172,7 @@ m.onBeforeCompile=sh=>{
 compile.call(m,sh);sh.uniforms.noir=noir
 let maskCode=index===3?'float lens=smoothstep(.13,.42,min(texel.g,texel.b));diffuseColor.rgb=mix(vec3(.0038+.0016*texel.r),vec3(.91),lens);':'diffuseColor.rgb=vec3(.0038+.0016*texel.r);'
 let code=index===2?'':index===1?'diffuseColor.rgb=vec3(.0041);':'vec3 texel=texture2D(map,vMapUv).rgb;'+maskCode
-sh.fragmentShader='uniform float noir;\n'+sh.fragmentShader.replace('#include <roughnessmap_fragment>', 'if(noir>.5){'+code+'}\n#include <roughnessmap_fragment>').replace('#include <opaque_fragment>', 'if(noir>.5){float grey=dot(outgoingLight,vec3(.2126,.7152,.0722));outgoingLight=mix(vec3(grey),outgoingLight,.075);}\n#include <opaque_fragment>')
+sh.fragmentShader='uniform float noir;\n'+sh.fragmentShader.replace('#include <roughnessmap_fragment>', 'if(noir>.5){'+code+'}\n#include <roughnessmap_fragment>').replace('#include <opaque_fragment>', 'if(noir>.5){outgoingLight+=vec3(.024,.031,.044)*pow(1.-abs(dot(normal,normalize(vViewPosition))),2.);float grey=dot(outgoingLight,vec3(.2126,.7152,.0722));outgoingLight=mix(vec3(grey),outgoingLight,.075);}\n#include <opaque_fragment>')
 }}
 function alignment(){let darkSuit=menace||(chapter===5||chapter===6);noir.value=darkSuit?1:0;for(let m of [red,chest,mask.material])m.color.setHex(darkSuit?0x232323:0xffffff);blue.color.setHex(darkSuit?0x0d0d0d:0x0c243e)}
 function karma(v){rep=clamp(rep+v,-100,100);try{localStorage.setItem('aurora-rep',String(rep))}catch{}}
@@ -3068,6 +3306,7 @@ if(pressure<=.055&&link.power){let power=link.power;release(true,power);rtBlocke
 return true
 }
 function sendFlying(o,power){
+if(crowd.includes(o)||o.call)incidentAudio('cry',o.position)
 let v=throwVector(o,power)
 if(o.v)o.v.set(0,0,0)
 flights.set(o,{v,power,age:0,actor:o.actor,car:allCars.includes(o)})
@@ -3104,7 +3343,7 @@ g.rotation.y+=.28;return 'Crate'}
 if(!actor||actor.dead)return ''
 actor.health=Math.max(0,(actor.health??(car?145:100))-points)
 if(car){
-actor.dent=clamp((actor.dent||0)+points*.0028,0,.39);actor.kick=.51;actor.brake=3;dentCar(g,actor,center);if(points>38)burst(g.position,8,"glass",.7)
+incidentAudio('metal',p);actor.dent=clamp((actor.dent||0)+points*.0028,0,.39);actor.kick=.51;actor.brake=3;dentCar(g,actor,center);if(points>38)burst(g.position,8,"glass",.7)
 if(!actor.health&&!actor.wreck){actor.wreck=true;requestEmergency(p,"Road collision");karma(-7)}
 return actor.wreck?'Vehicle wrecked':'Vehicle dented'}
 actor.wait=4;actor.hurtUntil=t+.8;actor.escape=((actor.axis?p.x-center.x:p.z-center.z)*actor.s)<0?-1:1
@@ -3120,6 +3359,7 @@ if(h.struck)return
 h.struck=true
 let speed=h.v.length(),p=o.position.clone(),energy=Math.round(clamp((speed-3)*3.35+h.power*34,2,164)),force=energy*(h.car?1.48:1)
 if(speed<4.5)return
+if(h.car)incidentAudio('metal',p);else if(o.actor||o.call)incidentAudio('cry',p)
 let results=[],fatal=0
 function apply(g,dmg){
 let label=hurtThing(g,Math.round(dmg),p)
@@ -3368,6 +3608,7 @@ let dead=a=>Math.abs(a)<.17?0:Math.sign(a)*(Math.abs(a)-.17)/.83
 let x=dead(p.axes[0]||0),y=dead(p.axes[1]||0),rx=dead(p.axes[2]||0),ry=dead(p.axes[3]||0)
 const bind=(key,v)=>{if(v){keys[key]=true;controllerKeys.add(key)}else if(controllerKeys.has(key)){keys[key]=false;controllerKeys.delete(key)}}
 if(room&&down[13]&&!padPrevious[13]&&!down[8]){exitToStreet();if(!running)play();padPrevious=down;return}
+if(!running&&optionIndex<0&&down[4]&&(down[12]||down[13])){cityVisit(down[12]);padPrevious=down;return}
 if(!running&&padOptions(down)){padPrevious=down;return}
 if(!running){if(down[2]&&!padPrevious[2]){beginRush();padPrevious=down;return}if((down[14]&&!padPrevious[14])||(down[15]&&!padPrevious[15])){play();warp(down[14]?home:school);padPrevious=down;return}if(down[12])stage.scrollTop-=6;if(down[13])stage.scrollTop+=6;if(down[3]&&!padPrevious[3]){reset();play()}if(!down[7])rtBlocked=false;lookRate.set(0,0);if((down[0]&&!padPrevious[0])||(down[9]&&!padPrevious[9]))introStart();padPrevious=down;return}
 analog=Math.min(1,Math.hypot(x,y));if(!analog)analog=1
@@ -3394,7 +3635,7 @@ yaw+=keyLook.x*dt*2.48;pitch=clamp(pitch+keyLook.y*dt*1.64,-1.49,1.49)
 cameraZoom=clamp(cameraZoom+dt*((keys.Minus?1:0)-(keys.Equal?1:0)),.64,1.5)
 hitPose=Math.max(0,hitPose-dt);cd-=dt;lock-=dt;stunned-=dt;punch-=dt;flip-=dt;hitTimer-=dt;shake=Math.max(0,shake-dt);if((toast-=dt)<0)$('notice').textContent='';if(noise&&noise.until<t)noise=null
 clearAftermath();flyObjects(dt);pull(dt);steerCamera(dt);for(let i=0;i<4;i++)physics(dt/4);rubble(dt);if(!room&&!rush){roofEmergency();campaign(dt)}}
-traffic(cars,fleet,true,running?dt:0);traffic(people,crowd,false,running?dt:0);if(running){streetEvents(dt);rushFrame(dt);responders(dt);liftEnemy();updatePins();streetContacts(dt)}pose(dt);weather(running?dt:0,realDelta);displayThrow();audioFrame();if(!room&&!rush&&!titleOpen)streetDialogue();else if(t>chatUntil)$('caption').hidden=true;hud();interiorFrame();if(rush)beacon.visible=false;if(cleanView){beacon.visible=false;marker.visible=false}else marker.visible=true;openingCamera();draw()}
+traffic(cars,fleet,true,running?dt:0);traffic(people,crowd,false,running?dt:0);if(running){streetEvents(dt);rushFrame(dt);responders(dt);liftEnemy();updatePins();localLife();streetContacts(dt)}seaClock.value=t;ocean.material.uniforms.light.value=1-.83*nightAmt.value;ferry.position.set(143+Math.sin(.029*t)*51,.28*Math.sin(t*1.4),498+Math.cos(.029*t)*42);ferry.rotation.y=.029*t+Math.PI*.5;pose(dt);weather(running?dt:0,realDelta);displayThrow();audioFrame();if(!room&&!rush&&!titleOpen)streetDialogue();else if(t>chatUntil)$('caption').hidden=true;hud();interiorFrame();if(rush)beacon.visible=false;if(cleanView){beacon.visible=false;marker.visible=false}else marker.visible=true;openingCamera();draw()}
 requestAnimationFrame(frame)
 </script>
 
