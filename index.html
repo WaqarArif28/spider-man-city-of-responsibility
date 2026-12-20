@@ -32,7 +32,8 @@ import * as T from 'data:text/javascript;base64,LyoqCiAqIEBsaWNlbnNlCiAqIENvcHly
 const $=id=>document.getElementById(id),scene=new T.Scene(),cam=new T.PerspectiveCamera(66,1,.08,600),renderer=new T.WebGLRenderer({antialias:true}),V=T.Vector3;
 document.body.prepend(renderer.domElement);
 let hd=true
-function renderRatio(){let area=innerWidth*innerHeight;return hd?Math.min(Math.sqrt(2073600/area),Math.max(1,Math.min(devicePixelRatio,1.25))):Math.min(1,Math.sqrt(1024000/area))}
+const desktopMode=location.hostname==='city.local'
+function renderRatio(){let area=innerWidth*innerHeight;if(desktopMode&&hd)return Math.min(2,Math.sqrt(8294400/area));return hd?Math.min(Math.sqrt(2073600/area),Math.max(1,Math.min(devicePixelRatio,1.25))):Math.min(1,Math.sqrt(1024000/area))}
 onresize=()=>{renderer.setPixelRatio(renderRatio());renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()};onresize();
 scene.fog=new T.FogExp2(0xa078a5,.007);
 let seed=34;function rand(){seed=seed*16807%2147483647;return seed/2147483647}
@@ -54,7 +55,7 @@ let shade=c.createLinearGradient(x,y,x,y+48);shade.addColorStop(0,'#100e1766');s
 c.fillStyle='#1b1a22';c.fillRect(x+2,y+6,w+1,35);c.fillStyle=rand()<.176?'#fbc890':glass;c.fillRect(x+4,y+9,w-2,30);c.fillStyle='rgba(255,224,191,'+rand()*.22+')';c.fillRect(x+4,y+9,w-2,rand()*25);c.fillStyle='#191d2a99';c.fillRect(x+w/2,y+9,2,30);c.fillRect(x+3,y+20,w,2);c.fillStyle='#100f1980';c.fillRect(x+2,y+6,w,5);c.fillRect(x+1,y+42,w+5,3);c.fillStyle='#ffe6cb88';c.fillRect(x,y+40,w+5,2);
 if((k+j*7)%5===1){c.fillStyle='#141b2599';for(let l=0;l<6;l++)c.fillRect(x+5,y+10+l*2,w-4,1)}
 if((k*3+j*7)%11===2){c.fillStyle='#10121a';c.fillRect(x+6,y+32,9,7);c.fillRect(x+9,y+27,2,7);c.fillRect(x+8,y+27,8,4)}}});map.anisotropy=8;return new T.MeshLambertMaterial({map})}))
-renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-90,right:90,top:90,bottom:-90,near:.5,far:550});sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.055;sun.shadow.bias=-.00025;scene.add(sun.target)
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;sun.castShadow=true;sun.shadow.mapSize.set(desktopMode?2048:1024,desktopMode?2048:1024);Object.assign(sun.shadow.camera,{left:-90,right:90,top:90,bottom:-90,near:.5,far:550});sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.055;sun.shadow.bias=-.00025;scene.add(sun.target)
 let signals=[[],[]],signalMats=[basic(0xe83425),basic(0x72ff95)];
 
 let asphalt=texture(1024,1024,c=>{let im=c.createImageData(1024,1024);for(let i=0;i<im.data.length;i+=4){let n=Math.random()*45+37;im.data.set([n,n+1,n+6,255],i)}c.putImageData(im,0,0);for(let i=0;i<74;i++){let x=Math.random()*1024,y=Math.random()*1024;c.strokeStyle='#10121788';c.lineWidth=Math.random()*3;c.beginPath();c.moveTo(x,y);for(let k=0;k<8;k++){x+=Math.random()*32-19;y+=Math.random()*32-7;c.lineTo(x,y)}c.stroke()}});
@@ -522,6 +523,36 @@ for(let k=0;k<surface.count;k++){
 let x=surface.getX(k),y=surface.getY(k),z=surface.getZ(k)
 if(z<0)surface.setZ(k,z-.029*bell(x,.039)*bell(y+.061,.053)-.012*bell(x,.056)*bell(y+.137,.04)+.009*bell(Math.abs(x)-.074,.048)*bell(y-.009,.024))}
 mask.geometry.computeVertexNormals()
+// Fit a convex insert to the sculpted mask, interpolating the actual surface rings.
+const lensRim=new T.MeshStandardMaterial({color:0x10151f,roughness:.32,metalness:.34,side:T.DoubleSide})
+const lensGlass=new T.MeshStandardMaterial({color:0xc5d8ea,roughness:.21,metalness:.15,emissive:0x475663,side:T.DoubleSide})
+function lensPoint(u,v,raise){
+ let height=-.261+(1-v/512)*.548,r=0
+ while(r<15&&surface.getY((r+1)*49)<height)r++
+ let a=r*49,b=a+49
+ let f=T.MathUtils.clamp((height-surface.getY(a))/(surface.getY(b)-surface.getY(a)),0,1)
+ let longitude=u/1024*48,j=Math.floor(longitude)
+ let row=k=>new V().fromBufferAttribute(surface,k+j).lerp(new V().fromBufferAttribute(surface,k+j+1),longitude-j)
+ let p=row(a).lerp(row(b),f)
+ return p.addScaledVector(new V(p.x,p.y*.58,p.z).normalize(),raise)
+}
+for(let side of [-1,1]){
+ let outline=new T.Shape()
+ outline.moveTo(6,3);outline.quadraticCurveTo(85,-57,158,-143);outline.bezierCurveTo(166,-90,140,9,99,56);outline.quadraticCurveTo(60,56,6,3)
+ let ring=outline.getSpacedPoints(54)
+ for(let layer=0;layer<2;layer++){
+  let pts=[],idx=[],geo=new T.BufferGeometry()
+  for(let i=0;i<=8;i++)for(let k=0;k<=54;k++){
+   let f=i/8,rad=f*(layer?.807:1.024)
+   let u=87+(ring[k].x-87)*rad,v=-21+(ring[k].y+21)*rad
+   let p=lensPoint(768+side*u,267+v,(layer?.016:.006)+.022*(1-f*f))
+   pts.push(...p.toArray())
+   if(i&&k){let n=i*55+k;idx.push(n-56,n-55,n,n-56,n,n-1)}
+  }
+  geo.setAttribute('position',new T.Float32BufferAttribute(pts,3));geo.setIndex(idx);geo.computeVertexNormals()
+  mesh(geo,layer?lensGlass:lensRim,0,0,0,1,1,1,mask)
+ }
+}
 const spine=group(body),upperChest=group(spine),neck=group(upperChest)
 spine.position.y=-.175;upperChest.position.y=.415;neck.position.y=.365
 neck.add(mask)
@@ -532,8 +563,11 @@ weightShoulders.push(T.MathUtils.smoothstep(vertex.getY(i),.1,.54))}
 const restPoint=new V(),bentPoint=new V(),spineMatrix=new T.Matrix4(),ribMatrix=new T.Matrix4(),inverseTorso=new T.Matrix4()
 let lastTwist=Infinity,lastLean=Infinity,landingTime=-1,landingLoad=0
 function upperMotion(speed,air,crawl,dt){
+exertion=T.MathUtils.damp(exertion,clamp(speed/11+(web?.effort||0)*.6+(punch>0?.6:0),0,1),speed>3?2.8:.39,dt)
+breathPhase+=dt*(1.56+exertion*1.68)
+let inhale=Math.sin(breathPhase)*(.006+.009*exertion)
 let gait=ground&&!crawl&&speed>.6&&punch<=0,phase=stepPhase*2*Math.PI
-let settle=ground?landingLoad*Math.sin(Math.PI*clamp((t-landingTime)/.34,0,1)):0
+let settle=ground?landingCompression():0
 let turn=gait?-.142*Math.cos(phase):air&&web?(web.anchors?((web.balance??.5)-.5)*.56:(web.hand?1:-1)*(.45-.65*reachPose.pump+.12*reachPose.catch)):.022*Math.sin(1.7*t)
 let lean=(air&&web ? .12*reachPose.arc-.29*reachPose.coil-.16*reachPose.crest:0)+settle*-.28+(gait?-.056-.036*Math.cos(phase*2):-.012*Math.sin(t*2.4))
 if(!Number.isFinite(lastTwist)){lastTwist=turn;lastLean=lean}
@@ -550,6 +584,14 @@ ribMatrix.multiplyMatrices(spineMatrix,upperChest.matrix)
 for(let i=0;i<vertex.count;i++){
 let f=weightSpine[i];if(f===0)continue
 restPoint.fromArray(spineVerts,i*3)
+let chestWeight=bell(restPoint.y-.29,.185)
+let arm=arms[restPoint.x>0?1:0]
+let raised=clamp((arm.position.y-.115)*11,0,1)
+restPoint.z*=1+chestWeight*inhale*3.4
+restPoint.x*=1+chestWeight*inhale
+let blade=bell(Math.abs(restPoint.x)-.23,.115)*chestWeight*raised
+restPoint.y+=.042*blade
+if(restPoint.z>0)restPoint.z+=.024*blade
 bentPoint.copy(restPoint).applyMatrix4(torso.matrix)
 bentPoint.y-=weightShoulders[i]>.999?.24:-.175
 if(weightShoulders[i]>.999)bentPoint.applyMatrix4(ribMatrix)
@@ -618,10 +660,13 @@ segment.lift=lift
 let inward=new V(-s,-.3,0).applyQuaternion(q.parent.quaternion.clone().invert())
 prev.copy(q.quaternion)
 let pivot=q.position.y,radius=leg?.154:.113
+let flex=T.MathUtils.smoothstep(Math.abs(q.rotation.x),.14,1.56)
+let swell=0
 for(let k=0;k<attr.count;k++){
 let j=k*3,d=rest[j+1]-pivot
 if(k%49===0||k>=attr.count-2)skinRot.identity().slerp(q.quaternion,T.MathUtils.smoothstep(-d,-radius,radius))
-skinV.set(rest[j],d,rest[j+2]).applyQuaternion(skinRot)
+if(k%49===0)swell=flex*bell(rest[j+1]+(leg?.46:.37),leg?.21:.144)
+skinV.set(rest[j]*(1+.055*swell),d,rest[j+2]*(1+.095*swell)-.009*swell).applyQuaternion(skinRot)
 skinV.y+=pivot
 if(lift&&rest[j+1]>-.15){
  let w=lift*T.MathUtils.smoothstep(rest[j+1],-.15,.12)
@@ -1168,7 +1213,7 @@ if(chapter===5)g.scale.setScalar(.79+(100-g.hp)*.005)
 if(dist<44&&stunned<=0){if(dist>3&&chapter!==1){delta.y=0;let next=g.position.clone().addScaledVector(delta.normalize(),dt*(chapter===7?12:4));if(inside(b,next,-2))g.position.copy(next)}
 if((g.cool-=dt)<0){layer("noise",220,1860,.34,.23,0,0,.046);g.cool=chapter===7?.8:1.35;let s=mesh(orb,chapter===5?gold:basic(0xf04e69),g.position.x,g.position.y+1.06,g.position.z,.27,.27,.27);s.v=pos.clone().sub(g.position).normalize().multiplyScalar(17);s.life=2.5;shots.push(s);if(chapter===5||chapter===1)for(let j of [-1,1]){let other=s.clone();other.v=s.v.clone().applyAxisAngle(up,j*(chapter===5?.46:.21));other.life=2.2;scene.add(other);shots.push(other)}}}
 shots=shots.filter(s=>{s.position.addScaledVector(s.v,dt);let hit=s.position.distanceTo(pos.clone().addScaledVector(up,.94))<1.04;if(hit||((s.life-=dt)<0)){scene.remove(s);if(hit&&lock<=0){health-=19;impact(pos);if(health<=0){reset();health=100;g.hp=100;say('Recovered • Try again')}}return false}return true})}
-function reset(){pendingLook.set(0,0);mouseHands=0;mouseAimUntil=-1;keyCharge=throwStart=-1;keyLook.set(0,0);releasedAt=-10;swingBlend=null;wasAirborne=false;ballistic=false;heldLines=0;if(rush)cancelRush();discardRoom();jumpHold=-1;airTarget=null;release();yawRate=tiltRate=0;lead.set(0,0,0);lookRate.set(0,0);followDist=4.32;camFov=54;focusPoint=null;moveSig='';moveYaw=0;manualUntil=-1;hitPose=0;onCar=null;slamming=false;face=0;pos.set(40,104.06,96.2);vel.set(0,0,0);web=wall=zip=ceil=null;ground=true;yaw=0;pitch=.27}
+function reset(){plants.fill(null);bankLean=headLook=priorFace=0;poseCache=null;landingTime=-1;pendingLook.set(0,0);mouseHands=0;mouseAimUntil=-1;keyCharge=throwStart=-1;keyLook.set(0,0);releasedAt=-10;swingBlend=null;wasAirborne=false;ballistic=false;heldLines=0;if(rush)cancelRush();discardRoom();jumpHold=-1;airTarget=null;release();yawRate=tiltRate=0;lead.set(0,0,0);lookRate.set(0,0);followDist=4.32;camFov=54;focusPoint=null;moveSig='';moveYaw=0;manualUntil=-1;hitPose=0;onCar=null;slamming=false;face=0;pos.set(40,104.06,96.2);vel.set(0,0,0);web=wall=zip=ceil=null;ground=true;yaw=0;pitch=.27}
 let slamming=false,hitPose=0,onCar=null,lastCrash=-1,crashTilt=0;
 const sparkMat=basic(0xffdc95)
 function crash(point,normal,speed,car){
@@ -1679,7 +1724,14 @@ rideHeading.copy(vel.lengthSq()>.25?vel:up).normalize()
 }
 }
 }
-if(!room)floor=contact(old,bodyContact(old,floor),dt);if(pos.y<=floor+.01&&vel.y<=0){if(vel.y< -5){landingTime=t;landingLoad=clamp(Math.sqrt(.5*athlete.mass*vel.y**2/17500),.23,1)}if(vel.y< -4)footfall(Math.min(2.6,-vel.y*.115));pos.y=floor;ground=true;if(slamming){impact(pos,menace?3:1);if(menace)karma(-5);if(boss&&pos.distanceTo(boss.position)<10){stunned=1.2;boss.hp=Math.max(1,boss.hp-28)}}slamming=false;vel.y=0}
+if(!room)floor=contact(old,bodyContact(old,floor),dt);if(pos.y<=floor+.01&&vel.y<=0){if(vel.y< -5){
+ if(vel.y< -13&&t-landingTime>.4){
+ let pressure=clamp(-vel.y/32,.35,1)
+ layer('noise',325,71,.37,.18*pressure,0,.015,.021)
+ layer('sine',107,46,.25,.11*pressure,0,.012,.017)
+ layer('noise',1480,355,.23,.086*pressure,0,.067,.035)
+ }
+ landingTime=t;landingLoad=clamp(Math.sqrt(.5*athlete.mass*vel.y**2/17500),.23,1)}if(vel.y< -4)footfall(Math.min(2.6,-vel.y*.115));pos.y=floor;ground=true;if(slamming){impact(pos,menace?3:1);if(menace)karma(-5);if(boss&&pos.distanceTo(boss.position)<10){stunned=1.2;boss.hp=Math.max(1,boss.hp-28)}}slamming=false;vel.y=0}
 if(oldWall&&!wall&&!zip){if(vel.y>1){vel.addScaledVector(oldWall,-6);vel.y=clamp(vel.y*.54,4,13)}else vel.addScaledVector(oldWall,3);lock=.15;if(web){web.len=pos.distanceTo(web.a);if(web.anchors)web.lengths=web.anchors.map(a=>pos.distanceTo(a));else web.age=0}}
 pos.x=clamp(pos.x,-413,413);pos.z=clamp(pos.z,-560,558)
 if(pos.z< -417&&Math.abs(pos.x)>93){if(old.z>=-417)pos.z=-417;else pos.x=clamp(pos.x,-93,93)}
@@ -1716,7 +1768,18 @@ pitch+=tiltRate*dt
 let face=0,cycle=0
 hero.traverse(o=>{if(o.isMesh)o.castShadow=true});for(let g of [...fleet,...crowd])g.traverse(o=>{if(o.isMesh)o.castShadow=true})
 let swingBlend=null;let stepPhase=0,lastStepPos=null,poseCache=null,stanceBlend=1
-function kneeLoad(){return .169*landingLoad*Math.sin(Math.PI*clamp((t-landingTime)/.34,0,1))}
+const plants=[null,null]
+let bankLean=0,priorFace=0,headLook=0,breathPhase=0,exertion=0
+function landingCompression(){
+ let phase=clamp((t-landingTime)/(.29+.19*landingLoad),0,1)
+ return landingLoad*T.MathUtils.smoothstep(phase,0,.24)*(1-T.MathUtils.smoothstep(phase,.24,1))
+}
+function kneeLoad(){return .22*landingCompression()}
+function onPerch(){
+ if(room||boss||link||onCar||pos.y<2)return false
+ for(let b of localFixtures(pos))if(b.rim&&Math.abs(b.h-pos.y)<.18&&overlapShape(b,pos,{x:.42,z:.42}))return true
+ return boxes.some(b=>Math.abs(pos.y-b.h)<.21&&inside(b,pos,.34)&&Math.min(b.w-Math.abs(pos.x-b.x),b.d-Math.abs(pos.z-b.z))<1.23)
+}
 function stridePose(speed,dt){
 let run=T.MathUtils.smoothstep(speed,1.7,5.9)
 let length=clamp(1.06+speed*.235+run*.94,1.15,4.16)
@@ -1724,7 +1787,8 @@ let contact=Math.min(.59-.36*run,(.765+.195*run)/length)
 let advance=lastStepPos?Math.min(Math.hypot(pos.x-lastStepPos.x,pos.z-lastStepPos.z),speed*dt*1.35):speed*dt
 stepPhase=(stepPhase+advance/length)%1
 let wave=Math.cos(2*Math.PI*(stepPhase-contact*.5)),lean=.052+.225*run
-body.rotation.set(-lean,.082*Math.cos(2*Math.PI*stepPhase),-.024*wave)
+body.rotation.set(-lean-.22*landingCompression(),.082*Math.cos(2*Math.PI*stepPhase),-.024*wave+bankLean)
+mask.rotation.z=-bankLean*.63
 mask.rotation.set(lean*.87,-body.rotation.y*.85,0)
 body.updateMatrix()
 let center=new V(0,-.428,0).applyMatrix4(body.matrix)
@@ -1736,7 +1800,13 @@ let reach=length*contact*.5,arc=Math.sin(Math.PI*u)
 let z=p<contact?length*p-reach:reach*Math.cos(Math.PI*u)+(.036+.084*run)*Math.sin(2*Math.PI*u)
 let lift=arc*arc*(.105+.29*run)*(1+.35*Math.cos(Math.PI*u))
 let hip=legs[i].position.clone().applyMatrix4(body.matrix).sub(center).multiplyScalar(humanScale)
-let ankle=new V(side*(.078-.023*run),.07+lift,z)
+let ankle=new V(side*(.091-.024*run),.07+lift,z)
+if(ground&&!wall&&!ceil&&!onCar&&p<contact){
+ let desired=ankle.clone().applyQuaternion(hero.quaternion).add(pos)
+ if(!plants[i]||plants[i].distanceTo(desired)>.24)plants[i]=desired
+ let target=plants[i].clone().sub(pos).applyQuaternion(hero.quaternion.clone().invert())
+ ankle.z=target.z;ankle.x=side*clamp(target.x*side,.052,.21)
+}else plants[i]=null
 let dx=ankle.x-hip.x,dz=ankle.z-hip.z
 height=Math.min(height,ankle.y-hip.y+Math.sqrt(Math.max(.01,(legReach*humanScale-.003)**2-dx*dx-dz*dz)))
 targets.push({hip,ankle,side,p,u,arc})
@@ -1754,7 +1824,8 @@ leg.quaternion.copy(body.quaternion).invert().multiply(q1)
 leg.joint.quaternion.copy(q1).invert().multiply(q2)
 leg.foot.quaternion.copy(q2).invert().multiply(new T.Quaternion().setFromEuler(new T.Euler(-arc*arc*(.24+.66*run)*Math.cos(Math.PI*u)-.13*run*arc*arc,-side*.055,0)))
 let swing=-Math.cos(2*Math.PI*(p-contact*.5+.25))
-arm.rotation.set(-.21-.16*run+lean+swing*(.34+.44*run),side*.09,side*(.128+.06*run))
+let impact=landingCompression()
+arm.rotation.set(-.21-.16*run+lean+swing*(.34+.44*run),side*.09,side*(.128+.06*run+.65*impact))
 arm.joint.rotation.set(.42+.75*run+.17*swing,0,-side*.095)
 }
 }
@@ -1764,7 +1835,7 @@ let delta=hero.position.clone().sub(pos)
 if(poseCache&&state!==poseCache.state)stanceBlend=0
 stanceBlend=Math.min(1,stanceBlend+dt*6.8)
 if(poseCache&&stanceBlend<1){
-let mix=1-stanceBlend
+let mix=Math.exp(-dt*(state==='moving'?24:16))
 delta.lerp(poseCache.delta,mix);hero.position.copy(pos).add(delta)
 nodes.forEach((n,i)=>n.quaternion.slerp(poseCache.rot[i],mix))}
 poseCache={state,delta,rot:nodes.map(n=>n.quaternion.clone())}
@@ -1964,6 +2035,11 @@ let raised=releaseSide===0||side===releaseSide
 let reach=raised?recoil:0,spread=.66+.66*apex+.44*drop+.32*brace
 arm.rotation.set(dive?2.83:-.49+2.64*reach+.53*tuck+.22*side*releaseSide*(1-drop),0,side*(dive?.13:spread*(1-.55*reach)))
 arm.joint.rotation.set(dive?.09:.36+.74*tuck+.18*apex,0,dive?0:-side*(.13+.18*drop))
+if(!dive&&brace>0){
+ arm.rotation.x=T.MathUtils.lerp(arm.rotation.x,.52,brace)
+ arm.rotation.z=T.MathUtils.lerp(arm.rotation.z,side*.77,brace)
+ arm.joint.rotation.x+=.41*brace
+}
 }}
 function pose(dt){
 for(let l of legs)l.joint.rotation.set(0,0,0);for(let a of arms)a.joint.rotation.set(0,0,0)
@@ -1981,6 +2057,14 @@ for(let i=0;i<2;i++){let s=i?1:-1,a=arms[i],l=legs[i];a.rotation.set(crawl?2.65+
 a.joint.rotation.x=punch>0?0:crawl?.68:air?.25:.5;l.rotation.set(crawl?.85+s*stride*.5:air?i?.9:-.3:stride*s*.85,0,s*(air?.32:.13));l.joint.rotation.x=crawl?-1.48:air?-1.1:-.14-Math.max(0,stride*s)*.8}
 
 let idle=ground&&!crawl&&speed<.6&&punch<=0
+let perched=idle&&onPerch()
+if(idle||air||crawl)plants.fill(null)
+let yawSpeed=Math.atan2(Math.sin(face-priorFace),Math.cos(face-priorFace))/Math.max(.008,dt)
+priorFace=face
+bankLean=T.MathUtils.damp(bankLean,ground&&!crawl?clamp(yawSpeed*speed*.013,-.28,.28):0,9,dt)
+mask.rotation.z=0
+let lookDelta=Math.atan2(Math.sin(yaw-face),Math.cos(yaw-face))
+headLook=T.MathUtils.damp(headLook,manualCameraActive()&&ground&&!crawl?clamp(lookDelta,-.93,.93):0,7,dt)
 mask.rotation.x=air?.61:idle?.29+.035*Math.sin(t*1.6):.09
 mask.rotation.y=idle?.27*Math.sin(t*.85):0
 if(idle){
@@ -1994,7 +2078,7 @@ arms[1].rotation.set(.42,.02,.45);arms[1].joint.rotation.x=.54}
 if(air&&web){
 body.rotation.z=clamp((web.a.x-pos.x)*Math.cos(face)-(web.a.z-pos.z)*Math.sin(face),-20,20)*-.015
 let free=1-web.hand;arms[free].rotation.set(-.52,0,free?.34:-.34)}
-if(idle&&pos.y>2&&!boss&&!link&&!room){
+if(perched){
 hero.position.y=pos.y+.68+.009*Math.sin(t*2.1)
 body.rotation.set(-.76,.09,-.05);mask.rotation.x=.73;mask.rotation.y=.21*Math.sin(t*.83)
 arms[0].rotation.set(.87,0,-.22);arms[0].joint.rotation.x=.42
@@ -2008,7 +2092,7 @@ let upper=axis.clone().multiplyScalar(Math.cos(bend)).addScaledVector(perp,Math.
 let q1=new T.Quaternion().setFromUnitVectors(new V(0,-1,0),upper),q2=new T.Quaternion().setFromUnitVectors(new V(0,-1,0),lower)
 l.quaternion.copy(body.quaternion).invert().multiply(q1);l.joint.quaternion.copy(q1).invert().multiply(q2);l.foot.quaternion.copy(q2).invert().multiply(new T.Quaternion().setFromAxisAngle(up,-side*.25))
 }}else legs.forEach(l=>l.foot.rotation.set(air?-.5:0,0,0))
-if(ground&&!crawl&&!web&&!zip&&punch<=0&&hitPose<=0){if(!idle)stridePose(speed,dt);smoothStance(dt,idle?"rest":"moving");lastStepPos=pos.clone()}else{lastStepPos=null;poseCache=null}
+if(ground&&!crawl&&!web&&!zip&&punch<=0&&hitPose<=0){if(!idle)stridePose(speed,dt);lastStepPos=pos.clone()}else{lastStepPos=null;poseCache=null}
 if(wall&&vel.length()>1.2&&!ceil){
 let direction=rideHeading.clone().addScaledVector(wall,-rideHeading.dot(wall)).normalize()
 if(direction.lengthSq()>.5){
@@ -2019,10 +2103,10 @@ hero.position.sub(pos).applyQuaternion(hero.quaternion).add(pos).addScaledVector
 }}
 if(punch>0&&boss){hero.rotation.y=Math.atan2(pos.x-boss.position.x,pos.z-boss.position.z);body.rotation.y=(combo%2?1:-1)*.42;let a=arms[combo%2];a.rotation.set(1.46,0,0);a.joint.rotation.x=.07}
 if(hitPose>0){let r=hitPose/.54;body.rotation.set(r*1.08,0,r*.48);arms[0].rotation.z=-1.65;arms[1].rotation.z=1.55;legs[0].rotation.x=1.2;legs[1].joint.rotation.x=-1.6}
-if(idle&&!boss&&(pos.y<2||room)){
+if(idle&&!boss&&!perched){
 let breath=.009*Math.sin(t*2.1)
 hero.position.y=pos.y+1.171+breath*.26-kneeLoad()
-body.rotation.set(-.056+breath,.068,-.018);body.updateMatrix();mask.rotation.x=.05
+body.rotation.set(-.056+breath-.39*landingCompression(),.068+.051*Math.sin(t*.91),-.018+.021*Math.sin(t*1.22));body.updateMatrix();mask.rotation.x=.05
 for(let i=0;i<2;i++){
 let l=legs[i],sg=i?1:-1,hip=l.position.clone().applyMatrix4(body.matrix)
 let axis=new V(sg*.314,(pos.y+.07-hero.position.y)/humanScale,sg*.14).sub(hip)
@@ -2033,7 +2117,12 @@ let q1=new T.Quaternion().setFromUnitVectors(down,axis.clone().add(knee)),q2=new
 l.quaternion.copy(body.quaternion).invert().multiply(q1)
 l.joint.quaternion.copy(q1).invert().multiply(q2)
 l.foot.quaternion.copy(q2).invert().multiply(new T.Quaternion().setFromAxisAngle(up,-sg*.135))
-arms[i].rotation.set(-.31+.016*Math.sin(t*1.4+i),-.075*sg,sg*.17);arms[i].joint.rotation.x=.58}}
+arms[i].rotation.set(-.31+.016*Math.sin(t*1.4+i),-.075*sg,sg*(.17+.64*landingCompression()));arms[i].joint.rotation.x=.58+.29*landingCompression()}}
+if(ground&&!crawl&&!web&&!zip&&punch<=0&&hitPose<=0){
+ mask.rotation.y+=headLook*.72
+ mask.rotation.x+=clamp(-pitch*.33,-.39,.35)*Math.min(1,Math.abs(headLook)*2)
+ smoothStance(dt,perched?'perch':idle?'rest':'moving')
+}
 let inFlight=air&&(web||(!flip&&!link&&punch<=0&&hitPose<=0&&!(t<moveUntil&&moveName==='AERIAL KICK')))
 if(inFlight)streamline(speed,dt);else wasAirborne=false;movementAnimation();upperMotion(speed,air,crawl,dt);let end=link?.p||(t<shotUntil&&streetShot?streetShot.position.clone().addScaledVector(up,1):null)||(hitTimer>0&&boss?boss.position.clone().addScaledVector(up,1.12):zip||web?.anchors?.[1]||web?.a);let wrist=web?.anchors&&!link?1:web&&!link&&hitTimer<=0?web.hand:link?0:1;rope.visible=!!end;if(end&&!(air&&web&&end===web.a)&&!(air&&web?.anchors))aimWrist(wrist,end,false)
 leftLine.visible=!!web?.anchors&&!link
@@ -2058,8 +2147,17 @@ for(let i=0;i<2;i++){
  p.z=T.MathUtils.damp(p.z,loaded?-.048*(1-reachPose.pump):air&&web?.049*(1-reachPose.pump):0,16,dt)
 }
 fingers(wrist,end,air,dt)
+let catching=air&&web&&!link&&web.age<.125
+if(catching&&!web.catchStart)web.catchStart=arms.map((a,i)=>({rot:swingBlend?.[2+i]?.clone()||a.quaternion.clone(),elbow:swingBlend?.[4+i]?.clone()||a.joint.quaternion.clone()}))
 if(air&&leftLine.visible)posePairedArms()
 else if(air&&web&&end===web.a)webArm(web.hand,web.a,1)
+if(catching&&web.catchStart){
+ let weight=1-T.MathUtils.smoothstep(web.age,0,.125)
+ for(let i=0;i<2;i++)if(web.anchors||i===web.hand){
+  arms[i].quaternion.slerp(web.catchStart[i].rot,weight)
+  arms[i].joint.quaternion.slerp(web.catchStart[i].elbow,weight)
+ }
+}
 if(swingBlend){
 let saved=[body,mask,...arms,...arms.map(a=>a.joint),...legs,...legs.map(l=>l.joint),...legs.map(l=>l.foot)]
 saved.forEach((node,i)=>swingBlend[i].copy(node.quaternion))}
@@ -2072,12 +2170,12 @@ if(end){let start=hands[wrist].getWorldPosition(new V());rope.position.lerpVecto
 anchorDetail(leftLine,web?.anchors?.[0])
 anchorDetail(rope,web&&!link&&(end===web.a||end===web.anchors?.[1])?end:null)
 shadow.visible=ground;shadow.position.copy(pos);shadow.position.y+=.025
-viewHeight=T.MathUtils.damp(viewHeight,idle&&pos.y>2&&!boss?.76:1.06,8,dt)
+viewHeight=T.MathUtils.damp(viewHeight,perched?.76:1.06,8,dt)
 let aim=pos.clone().addScaledVector(up,viewHeight+(pos.z>417&&pos.z<482&&autoCam&&!manualCameraActive()?.42:0)),dir=forward().multiplyScalar(-Math.cos(pitch));dir.y=Math.sin(pitch)
 shoulderOffset=T.MathUtils.damp(shoulderOffset,!room&&ground&&!wall&&!link&&!boss&&pos.y<2?.295:0,7,dt)
 aim.x+=Math.cos(yaw)*shoulderOffset;aim.z-=Math.sin(yaw)*shoulderOffset;aim.y-=shoulderOffset*.156
 if(room&&ordinary){aim.x+=Math.cos(yaw)*.42;aim.z-=Math.sin(yaw)*.42;aim.y+=.16}
-let travel=T.MathUtils.smoothstep(speed,5,33),dist=room?2.85:ordinary?3.25:idle&&pos.y>2&&!boss?3.1:(ground&&!boss?3.03:3.83)+2.03*travel
+let travel=T.MathUtils.smoothstep(speed,5,33),dist=room?2.85:ordinary?3.25:perched?3.1:(ground&&!boss?3.03:3.83)+2.03*travel
 if(air&&!room&&!boss&&!link)dist+=travel*(.28+2.3*T.MathUtils.smoothstep(pos.y,9,52))
 if(rush?.phase==='fight'){
  dist=autoCam?5.2:dist;aim.y+=.24
@@ -2126,7 +2224,7 @@ dist=Math.min(dist,Math.max(.52,(bound-aim[axis])/dir[axis]))}
 if(dir.y>.001)dist=Math.min(dist,(room.y+3.96-aim.y)/dir.y)
 if(dir.y<-.001)dist=Math.min(dist,(room.y+.31-aim.y)/dir.y)}
 followDist=Math.min(followDist,dist);camFov=T.MathUtils.damp(camFov,54+(autoCam?travel*6:0),3.6,dt);cam.fov=camFov;cam.updateProjectionMatrix();cam.position.copy(aim).addScaledVector(dir,dist);cam.position.y=Math.max(.39,cam.position.y)+shake*.04*Math.sin(t*73);cam.lookAt(aim);sky.position.copy(cam.position);hero.visible=dist>.68;
-mode=hitPose>0?'IMPACT':onCar?'ON VEHICLE':ceil?'CEILING CRAWL':wall?vel.length()>3?'WALL RUN':'WALL CRAWL':zip?'WEB ZIP':web?.anchors?'DOUBLE WEB':web?'SWING':ground?speed>.5?speed>6?'RUN':'WALK':pos.y>2?'PERCHED':'STANDING':slamming?'SLAM':'AIRBORNE'
+mode=hitPose>0?'IMPACT':onCar?'ON VEHICLE':ceil?'CEILING CRAWL':wall?vel.length()>3?'WALL RUN':'WALL CRAWL':zip?'WEB ZIP':web?.anchors?'DOUBLE WEB':web?'SWING':ground?speed>.5?speed>6?'RUN':'WALK':perched?'PERCHED':'STANDING':slamming?'SLAM':'AIRBORNE'
 }
 let ctx=$('map').getContext('2d')
 let room=null,ordinary=false,lab=null,credits=0,holes=[],roomBarrier=[],activeHint=''
